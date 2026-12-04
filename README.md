@@ -1,0 +1,141 @@
+# DropDeck
+
+Accessible soundboard and DJ app for Windows: keyboard-first, spoken feedback, per-deck volume, effects, stems, and YouTube loading.
+
+Every part of DropDeck works from the keyboard with NVDA and JAWS. The interface is in English.
+
+## Download
+
+Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
+
+- **Installer version:** `DropDeck-1.1.0-Setup.zip` (installer and docs), or the bare `DropDeck-1.1.0-Setup.exe`.
+- **Portable version:** `DropDeck-1.1.0-portable.zip`. Unzip anywhere, for example a USB stick.
+- `DropDeck-1.1.0-source.zip` and `SHA256SUMS.txt` (checksums for the downloads).
+
+DropDeck needs the free [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows x64). Or in Command Prompt: `winget install Microsoft.DotNet.DesktopRuntime.10`.
+
+## Features
+
+- 36 sound effect keys (A to Z, 1 to 0) and 10 music keys (Shift+1 to Shift+0), each with its own file and volume.
+- Different effects play on top of each other. The same effect restarts instead of stacking.
+- DJ mode (F12): Deck A and Deck B with BPM detection and sync, tempo, key lock, pitch bend, keyboard scratch, auto-scratch patterns, effects, loops, hot cues, beat jump and a crossfader. Each deck has its own volume and stop (Ctrl+[ and Ctrl+]).
+- Optional AI stems (the model is downloaded only when you ask) and a live stem filter.
+- YouTube player: audio only, searches YouTube Music, with play and pause, previous and next, repeat, autoplay, Up next, history and crossfade.
+- Music Player (F9) for songs on your computer, also offline.
+- Equalizer (F11) for background music, YouTube and the Music Player.
+- Choice of output device, for example a mixer or USB sound card.
+- Spoken feedback for every action. F1 shows the full key list.
+- A starter set of 46 CC0 sounds (36 effects, 10 music loops).
+
+## Install
+
+**Installer version**
+1. Run `DropDeck-1.1.0-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
+3. If the .NET 10 Desktop Runtime is missing, Setup offers to open its download page.
+
+**Portable version**
+1. Unzip `DropDeck-1.1.0-portable.zip` anywhere.
+2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
+
+The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
+
+First steps: press F4 for Settings and choose the output device, then press A to hear the air horn. Ctrl+T plays a sound check if you hear nothing.
+
+Settings are kept in `%APPDATA%\DropDeck`. Your own sounds go in `Documents\DropDeck\Sound Effects` and `Documents\DropDeck\Background Music`.
+
+## Rename guide: your own sounds
+
+Put your own files in the two folders (Ctrl+O opens Sound Effects, Ctrl+Shift+O opens Background Music). Name each file with its key first, then a dash, then any name. Upper or lower case does not matter. Allowed types: mp3, wav, ogg, flac, m4a, webm, opus.
+
+Sound Effects folder (keys A to Z and 1 to 0):
+
+```
+A - My Horn.mp3      plays on A
+7 - Crowd.wav        plays on 7
+```
+
+Background Music folder (Shift+1 to Shift+0):
+
+```
+1 - My Song.mp3      plays on Shift+1
+0 - Last Dance.mp3   plays on Shift+0
+```
+
+In the Background Music folder, `Shift+1 - My Song.mp3` and `BGM 1 - My Song.mp3` also work. Your file plays instead of the starter sound on that key. You can also press F2 and choose a file for a key, or drop a file on a pad button: DropDeck copies it into the right folder with the key in its name, and moves the earlier file to a "Not used" folder. Nothing is deleted.
+
+### Starter sound effects
+
+| Key | Starter sound |
+|---|---|
+| A | DJ Air Horn |
+| B | Dubstep Bass Drop |
+| C | Crowd Cheer |
+| D | Dub Siren |
+| E | Explosion Drop |
+| F | Air Raid Siren |
+| G | Gong |
+| H | Crowd Hey |
+| I | Dramatic Hit |
+| J | Laser Zap |
+| K | Sub Kick Drop |
+| L | Scream Let's Go |
+| M | Noise Riser |
+| N | Record Scratch |
+| O | Orchestra Stab |
+| P | Police Siren |
+| Q | Baby Scratch |
+| R | Record Rewind |
+| S | Turntable Scratch |
+| T | Tape Spinback |
+| U | Uplifter |
+| V | Oh Yeah |
+| W | Transition Whoosh |
+| X | Reverse Crash |
+| Y | Applause |
+| Z | Electric Zap |
+| 1 | Crowd Laughter |
+| 2 | Audience Laughter |
+| 3 | Snare Roll |
+| 4 | Rimshot |
+| 5 | Slide Whistle |
+| 6 | Evil Laugh |
+| 7 | Sad Trombone |
+| 8 | Ta-da Fanfare |
+| 9 | Crowd Woo |
+| 0 | Vuvuzela |
+
+### Starter music keys
+
+| Key | Starter sound |
+|---|---|
+| Shift+1 | EDM Dance Beat 124 |
+| Shift+2 | Tech House Loop |
+| Shift+3 | Trance Loop |
+| Shift+4 | Techno Kick Bass Loop |
+| Shift+5 | Hip-Hop 90 Loop |
+| Shift+6 | Old School Rap Loop |
+| Shift+7 | Euro Disco Loop |
+| Shift+8 | Deep House Loop |
+| Shift+9 | Breakbeat 133 Loop |
+| Shift+0 | Afro Drum Loop |
+
+## Build from source
+
+Developer notes, including how the app is built and tested, are in [docs/DEVELOPER-NOTES.md](docs/DEVELOPER-NOTES.md). Release steps are in [RELEASING.md](RELEASING.md). `build-release.sh` builds the release files.
+
+The starter MP3 files are not in this repository (they are too large for git). They are in the Setup and portable downloads. `tools/starter-sounds` has the scripts that make them again.
+
+## Updates
+
+DropDeck checks the GitHub releases of this repository for updates (Settings, Updates page).
+
+## License
+
+DropDeck's own code is released under the [MIT License](LICENSE), Copyright (c) 2026 JC Fries Studio.
+
+Third-party parts keep their own licences: NAudio, NLayer, NVorbis, ONNX Runtime and demucs-onnx (MIT), Concentus and Opus (BSD 3-Clause). yt-dlp (The Unlicense) and Deno (MIT) are downloaded, not included. The starter sounds are from Freesound, each published under Creative Commons 0 (CC0 1.0); see `starter/CREDITS.txt`. The full texts are in `publish/LICENSES.txt`.
+
+The AI stem model (HTDemucs weights) is not included and its licence is unclear, so DropDeck asks you to use it for personal, non-commercial DJing only.
+
+YouTube and YouTube Music are trademarks of Google LLC. DropDeck is not made by or connected with Google. Music played from YouTube belongs to its owners; playing it at a public or paid event may need a licence where you are.

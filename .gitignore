@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+publish/*
+!publish/README.txt
+!publish/LICENSES.txt
+*.exe
+*.zip
+*.sha256
+SHA256SUMS.txt
+
+# Visual Studio, Rider, VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Python
+__pycache__/
+*.pyc
+
+# Starter sound working folders
+tools/starter-sounds/raw/
+tools/starter-sounds/out/
+
+# OS
+Thumbs.db
+.DS_Store
