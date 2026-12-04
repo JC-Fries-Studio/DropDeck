@@ -43,18 +43,18 @@ When Git asks you to sign in, a browser window opens; sign in as carlo1996 and c
 
 If `git remote add` says the remote already exists, type `git remote set-url origin https://github.com/JC-Fries-Studio/DropDeck.git` instead.
 
-## 4. Create the release v1.1.0
+## 4. Create the release v1.1.1
 
 1. Go to https://github.com/JC-Fries-Studio/DropDeck/releases/new
-2. "Choose a tag": type v1.1.0 and pick the existing tag v1.1.0 (it was pushed in step 3).
-3. Release title: DropDeck 1.1.0
+2. "Choose a tag": type v1.1.1 and pick the existing tag v1.1.1 (it was pushed in step 3).
+3. Release title: DropDeck 1.1.1
 4. Description: the release notes. DropDeck shows them in its update message, so plain short lines read best. For example:
-   First release: soundboard on A to Z, 1 to 0 and Shift+1 to Shift+0, and the YouTube audio player.
+   Autoplay now follows YouTube: songs continue with the YouTube Music radio, other videos with the YouTube website's Up next.
 5. Attach the files. Press "Attach binaries by dropping them here or selecting them" and choose these four files. Do not rename them:
-   - DropDeck-1.1.0-Setup.exe (from inside DropDeck-1.1.0-Setup.zip; unzip it first)
-   - DropDeck-1.1.0-Setup.exe.sha256
-   - DropDeck-1.1.0-portable.zip
-   - DropDeck-1.1.0-source.zip (optional)
+   - DropDeck-1.1.1-Setup.exe (from inside DropDeck-1.1.1-Setup.zip; unzip it first)
+   - DropDeck-1.1.1-Setup.exe.sha256
+   - DropDeck-1.1.1-portable.zip
+   - DropDeck-1.1.1-source.zip (optional)
 6. Leave "Set as a pre-release" unchecked. Keep "Set as the latest release" checked.
 7. Wait until every file has finished uploading, then press Publish release.
 

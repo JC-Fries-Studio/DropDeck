@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+### Changed
+- YouTube autoplay now follows YouTube. A song or official music video continues with YouTube Music's radio for it, kept as one list that goes on from song to song (the YouTube Music app and website). Any other video continues with the YouTube website's own autoplay and "Up next" list, the one the website, phone app and TV app use.
+- Before, every video used the YouTube Music song radio, so a video that is not a song was followed by unrelated songs, and every song started a new radio.
+- Videos without a length (live streams) and movies are skipped in autoplay.
+### Not the same as YouTube
+- DropDeck does not sign in to YouTube, so autoplay is not personalised by the account's history, likes or subscriptions.
+
 ## 1.1.0
 ### Added
 - DJ mode (F12): two decks, BPM detection and sync, tempo, key lock, pitch bend, keyboard scratch, six auto-scratch patterns, filter, echo, reverb, flanger, phaser, chorus, gate, crush, bass kill, brake, spinback, loops, hot cues, beat jump, crossfader, per-deck 3-band EQ, waveform view, jog wheels, mouse and touch controls.

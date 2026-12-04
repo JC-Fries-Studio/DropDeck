@@ -8,9 +8,9 @@ Every part of DropDeck works from the keyboard with NVDA and JAWS. The interface
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.1.0-Setup.zip` (installer and docs), or the bare `DropDeck-1.1.0-Setup.exe`.
-- **Portable version:** `DropDeck-1.1.0-portable.zip`. Unzip anywhere, for example a USB stick.
-- `DropDeck-1.1.0-source.zip` and `SHA256SUMS.txt` (checksums for the downloads).
+- **Installer version:** `DropDeck-1.1.1-Setup.zip` (installer and docs), or the bare `DropDeck-1.1.1-Setup.exe`.
+- **Portable version:** `DropDeck-1.1.1-portable.zip`. Unzip anywhere, for example a USB stick.
+- `DropDeck-1.1.1-source.zip` and `SHA256SUMS.txt` (checksums for the downloads).
 
 DropDeck needs the free [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows x64). Or in Command Prompt: `winget install Microsoft.DotNet.DesktopRuntime.10`.
 
@@ -30,12 +30,12 @@ DropDeck needs the free [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/d
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.1.0-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.1.1-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 3. If the .NET 10 Desktop Runtime is missing, Setup offers to open its download page.
 
 **Portable version**
-1. Unzip `DropDeck-1.1.0-portable.zip` anywhere.
+1. Unzip `DropDeck-1.1.1-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
