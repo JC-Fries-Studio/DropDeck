@@ -3,7 +3,7 @@
 # Needs: .NET 10 SDK, nsis (makensis), zip. The starter MP3s are not in git: see tools/starter-sounds/README.md.
 set -e
 cd "$(dirname "$0")"
-V=1.1.1
+V=1.1.2
 export PATH="$HOME/.dotnet:$PATH"
 OUT="$(pwd)/out"
 rm -rf "$OUT" dist && mkdir -p "$OUT" dist/DropDeck
@@ -13,7 +13,7 @@ rm -rf "$OUT" dist && mkdir -p "$OUT" dist/DropDeck
 (cd tests && dotnet run -c Release) > test-results.txt || { tail -20 test-results.txt; echo "TESTS FAILED"; exit 1; }
 tail -1 test-results.txt
 
-dotnet publish src/DropDeck.csproj -c Release -o dist/publish | tail -2
+dotnet publish src/DropDeck.csproj -p:EnableWindowsTargeting=true -c Release -o dist/publish | tail -2
 cp dist/publish/DropDeck.exe dist/publish/onnxruntime.dll dist/publish/onnxruntime_providers_shared.dll publish/README.txt publish/LICENSES.txt dist/DropDeck/
 cp starter/CREDITS.txt "dist/DropDeck/Sound credits.txt"
 mkdir -p dist/DropDeck/Starter && cp -r starter/. dist/DropDeck/Starter/

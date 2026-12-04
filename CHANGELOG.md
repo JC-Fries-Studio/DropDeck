@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.2
+### Fixed
+- WASAPI static: a device set to 24 bit in Windows (24-bit in 32-bit containers) got sound labelled wrongly and played constant loud static. DropDeck now writes true 32-bit PCM for it. Other formats are checked more carefully, and an unknown format falls back to a safe one.
+- "All YouTube videos" search is much quicker: it asks the YouTube website's search directly instead of starting yt-dlp (yt-dlp is still the fallback).
+- The sound thread no longer builds a new list and text on every buffer, which could cause small crackles.
+### Changed
+- WASAPI uses event sync, and has a buffer setting in Settings (F4), Output page: small 60 ms (least delay), medium 100 ms, large 200 ms.
+- The update message now comes up right when DropDeck opens, even while something plays. Later hourly checks still wait for a pause. After Update now, DropDeck installs and opens again by itself (as before).
+### Not verified
+- Built and tested on Linux only. Not run on Windows, not heard on a real WASAPI device.
+
 ## 1.1.1
 ### Changed
 - YouTube autoplay now follows YouTube. A song or official music video continues with YouTube Music's radio for it, kept as one list that goes on from song to song (the YouTube Music app and website). Any other video continues with the YouTube website's own autoplay and "Up next" list, the one the website, phone app and TV app use.
