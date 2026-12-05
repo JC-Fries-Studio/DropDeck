@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.6
+### Added
+- Remove song on each deck (DJ mode): Ctrl+Shift+[ for Deck A, Ctrl+Shift+] for Deck B, the Remove song button in each deck's group, or the REMOVE button in the DJ picture. The deck stops and is empty: loading, the AI stem job, the loop, cue, hot cues and any scratch are cleared, and DropDeck says "Removed <song> from Deck A. Deck A is empty." On an empty deck it says the deck is already empty.
+### Removed
+- Alt+K (Bass kill), its BASS KILL button and the bass-cut effect. It did almost the same as killing the low band of the EQ (Alt+L). For a bass swap use Alt+L, which restores the same way.
+### Not verified
+- Built and tested on Linux only. Not run on Windows: the new key, the button and the picture's REMOVE button were compiled but never used on a real PC.
+
 ## 1.1.5
 ### Added
 - Fade in and fade out per deck (DJ mode): Alt+V on the active deck, or the Fade button next to each deck. On a playing deck the sound fades out and the deck pauses; on a stopped or paused deck it fades back in. The length follows the automix fade length. The deck line shows "fading in" or "fading out" while it runs.

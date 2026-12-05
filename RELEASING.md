@@ -43,23 +43,23 @@ When Git asks you to sign in, a browser window opens; sign in as carlo1996 and c
 
 If `git remote add` says the remote already exists, type `git remote set-url origin https://github.com/JC-Fries-Studio/DropDeck.git` instead.
 
-## 4. Create the release v1.1.5
+## 4. Create the release v1.1.6
 
 1. Go to https://github.com/JC-Fries-Studio/DropDeck/releases/new
-2. "Choose a tag": type v1.1.5 and pick the existing tag v1.1.5 (it was pushed in step 3).
-3. Release title: DropDeck 1.1.5
+2. "Choose a tag": type v1.1.6 and pick the existing tag v1.1.6 (it was pushed in step 3).
+3. Release title: DropDeck 1.1.6
 4. Description: the release notes. DropDeck shows them in its update message, so plain short lines read best. For example:
    Classic Windows output is the default again and WASAPI is an experimental option. New WASAPI sync and format choices, a WASAPI matrix test and a more detailed Copy audio info in Settings.
 5. Attach the files. Press "Attach binaries by dropping them here or selecting them" and choose these five files. Do not rename them:
-   - DropDeck-1.1.5-Setup.exe (from inside DropDeck-1.1.5-Setup.zip; unzip it first)
-   - DropDeck-1.1.5-Setup.exe.sha256
-   - DropDeck-1.1.5-portable.zip
-   - DropDeck-1.1.5-portable.zip.sha256
-   - DropDeck-1.1.5-source.zip (optional)
+   - DropDeck-1.1.6-Setup.exe (from inside DropDeck-1.1.6-Setup.zip; unzip it first)
+   - DropDeck-1.1.6-Setup.exe.sha256
+   - DropDeck-1.1.6-portable.zip
+   - DropDeck-1.1.6-portable.zip.sha256
+   - DropDeck-1.1.6-source.zip (optional)
 6. Leave "Set as a pre-release" unchecked. Keep "Set as the latest release" checked.
 7. Wait until every file has finished uploading, then press Publish release.
 
-The Setup exe and its .sha256 file are the two files the auto-update needs for an installed DropDeck. The portable zip and its .sha256 are the two files a portable DropDeck needs (since 1.1.5 it updates in place). Without its .sha256 file, DropDeck refuses to install the update.
+The Setup exe and its .sha256 file are the two files the auto-update needs for an installed DropDeck. The portable zip and its .sha256 are the two files a portable DropDeck needs (since 1.1.6 it updates in place). Without its .sha256 file, DropDeck refuses to install the update.
 
 ## Every future update
 
