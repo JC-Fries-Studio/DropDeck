@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.5
+### Added
+- Fade in and fade out per deck (DJ mode): Alt+V on the active deck, or the Fade button next to each deck. On a playing deck the sound fades out and the deck pauses; on a stopped or paused deck it fades back in. The length follows the automix fade length. The deck line shows "fading in" or "fading out" while it runs.
+- Automix: Ctrl+Shift+A or the Automix switch in the Mixer group. When the playing deck has less than the fade length left, DropDeck beatmatches the other deck (when both songs have a BPM), starts it and slides the crossfader over the fade length. If the other deck is empty it says so once and the song plays to its end. Fade length: Settings (F4), DJ page, 2 to 32 beats (8 to start with). Automix and the fade length are saved.
+- Mix recording: Ctrl+Shift+R or the Record button in the Mixer group. Records the whole mix (both decks, the sound pad, the music keys, YouTube) as a 48 kHz 16-bit stereo WAV into Music\DropDeck Mixes. The writing runs on its own thread so the sound never stutters; the recorded time shows while recording.
+- "Shortcut keys.txt": the complete key list as a text file, the same list F1 shows, generated from one source. Shipped next to DropDeck.exe, in the Setup zip, and with a Start menu shortcut in the installer version.
+### Changed
+- DropDeck is now self-contained: the .NET it needs comes inside DropDeck.exe. No .NET Desktop Runtime install is needed and Setup no longer offers the runtime download. The download is bigger because .NET is included.
+- Portable updates work in place: a portable DropDeck now downloads DropDeck-<version>-portable.zip and its .sha256 from the release, verifies the checksum, and swaps the files in its own folder (the old files stay as .old until the next start; a failed swap puts everything back). A folder DropDeck cannot write to (like Program Files) gets a clear message. An installed DropDeck keeps the Setup flow. Note: a 1.1.4 portable still updates to 1.1.5 through the Setup once, because the 1.1.4 updater only knows the installer.
+### Fixed
+- Key conflict audit: Settings, Updates page had Alt+U on two things ("Check for updates now" and "a&utomatically"): the switch is now "&automatically" (Alt+A). The YouTube player had Alt+U on "&Pause" and "Stat&us:": the label is now "Status:". The WASAPI matrix window had Alt+T on "Current &test:" and "Can't &tell": the label is now "Current t&est:" (Alt+E). No other duplicates were found in any window, and no letter-key or global shortcut changed.
+### Not verified
+- Built and tested on Linux only (578 checks pass, including new fade, automix, recording, portable-update and key-list tests). Not run on Windows: the fade, automix and record keys, the recording folder, the portable in-place update and the installer were compiled but never run there.
+
 ## 1.1.4
 ### Changed
 - Classic Windows output is the default again. WASAPI is an experimental option (Settings, Output page, Output driver). The old "Automatic" choice is gone: an old setting of Automatic is read as Classic. If WASAPI will not start, DropDeck uses Classic.

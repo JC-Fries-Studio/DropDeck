@@ -8,34 +8,33 @@ Every part of DropDeck works from the keyboard with NVDA and JAWS. The interface
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.1.4-Setup.zip` (installer and docs), or the bare `DropDeck-1.1.4-Setup.exe`.
-- **Portable version:** `DropDeck-1.1.4-portable.zip`. Unzip anywhere, for example a USB stick.
-- `DropDeck-1.1.4-source.zip` and `SHA256SUMS.txt` (checksums for the downloads).
+- **Installer version:** `DropDeck-1.1.5-Setup.zip` (installer and docs), or the bare `DropDeck-1.1.5-Setup.exe`.
+- **Portable version:** `DropDeck-1.1.5-portable.zip`. Unzip anywhere, for example a USB stick.
+- `DropDeck-1.1.5-source.zip` and `SHA256SUMS.txt` (checksums for the downloads).
 
-DropDeck needs the free [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows x64). Or in Command Prompt: `winget install Microsoft.DotNet.DesktopRuntime.10`.
+Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 
 ## Features
 
 - 36 sound effect keys (A to Z, 1 to 0) and 10 music keys (Shift+1 to Shift+0), each with its own file and volume.
 - Different effects play on top of each other. The same effect restarts instead of stacking.
-- DJ mode (F12): Deck A and Deck B with BPM detection and sync, tempo, key lock, pitch bend, keyboard scratch, auto-scratch patterns, effects, loops, hot cues, beat jump and a crossfader. Each deck has its own volume and stop (Ctrl+[ and Ctrl+]).
+- DJ mode (F12): Deck A and Deck B with BPM detection and sync, tempo, key lock, pitch bend, keyboard scratch, auto-scratch patterns, effects, loops, hot cues, beat jump and a crossfader. Each deck has its own volume and stop (Ctrl+[ and Ctrl+]). Fade in/out per deck (Alt+V), automix with beatmatched crossfades (Ctrl+Shift+A) and mix recording to WAV (Ctrl+Shift+R).
 - Optional AI stems (the model is downloaded only when you ask) and a live stem filter.
 - YouTube player: audio only, searches YouTube Music, with play and pause, previous and next, repeat, autoplay, Up next, history and crossfade.
 - Music Player (F9) for songs on your computer, also offline.
 - Equalizer (F11) for background music, YouTube and the Music Player.
 - Choice of output device, for example a mixer or USB sound card.
-- Spoken feedback for every action. F1 shows the full key list.
+- Spoken feedback for every action. F1 shows the full key list, also shipped as Shortcut keys.txt.
 - A starter set of 46 CC0 sounds (36 effects, 10 music loops).
 
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.1.4-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.1.5-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
-3. If the .NET 10 Desktop Runtime is missing, Setup offers to open its download page.
 
 **Portable version**
-1. Unzip `DropDeck-1.1.4-portable.zip` anywhere.
+1. Unzip `DropDeck-1.1.5-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
