@@ -43,18 +43,18 @@ When Git asks you to sign in, a browser window opens; sign in as carlo1996 and c
 
 If `git remote add` says the remote already exists, type `git remote set-url origin https://github.com/JC-Fries-Studio/DropDeck.git` instead.
 
-## 4. Create the release v1.1.2
+## 4. Create the release v1.1.4
 
 1. Go to https://github.com/JC-Fries-Studio/DropDeck/releases/new
-2. "Choose a tag": type v1.1.2 and pick the existing tag v1.1.2 (it was pushed in step 3).
-3. Release title: DropDeck 1.1.2
+2. "Choose a tag": type v1.1.4 and pick the existing tag v1.1.4 (it was pushed in step 3).
+3. Release title: DropDeck 1.1.4
 4. Description: the release notes. DropDeck shows them in its update message, so plain short lines read best. For example:
-   WASAPI static fix for 24-bit devices, a WASAPI buffer setting, faster All YouTube videos search, and the update message shows when DropDeck opens.
+   Classic Windows output is the default again and WASAPI is an experimental option. New WASAPI sync and format choices, a WASAPI matrix test and a more detailed Copy audio info in Settings.
 5. Attach the files. Press "Attach binaries by dropping them here or selecting them" and choose these four files. Do not rename them:
-   - DropDeck-1.1.2-Setup.exe (from inside DropDeck-1.1.2-Setup.zip; unzip it first)
-   - DropDeck-1.1.2-Setup.exe.sha256
-   - DropDeck-1.1.2-portable.zip
-   - DropDeck-1.1.2-source.zip (optional)
+   - DropDeck-1.1.4-Setup.exe (from inside DropDeck-1.1.4-Setup.zip; unzip it first)
+   - DropDeck-1.1.4-Setup.exe.sha256
+   - DropDeck-1.1.4-portable.zip
+   - DropDeck-1.1.4-source.zip (optional)
 6. Leave "Set as a pre-release" unchecked. Keep "Set as the latest release" checked.
 7. Wait until every file has finished uploading, then press Publish release.
 

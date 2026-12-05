@@ -3,7 +3,7 @@
 # Needs: .NET 10 SDK, nsis (makensis), zip. The starter MP3s are not in git: see tools/starter-sounds/README.md.
 set -e
 cd "$(dirname "$0")"
-V=1.1.2
+V=1.1.4
 export PATH="$HOME/.dotnet:$PATH"
 OUT="$(pwd)/out"
 rm -rf "$OUT" dist && mkdir -p "$OUT" dist/DropDeck

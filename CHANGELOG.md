@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.4
+### Changed
+- Classic Windows output is the default again. WASAPI is an experimental option (Settings, Output page, Output driver). The old "Automatic" choice is gone: an old setting of Automatic is read as Classic. If WASAPI will not start, DropDeck uses Classic.
+- WASAPI output rewritten around one dedicated audio thread: the sound device objects are created, used and released on that thread only (before, they were created on the window thread and used from another). The thread asks for Windows MMCSS "Pro Audio" scheduling (falls back to "Audio").
+- The mixer is written to the WASAPI buffer by DropDeck's own code (float copied as it is; 16-bit rounded; NaN silenced; clipped at full scale) instead of NAudio's conversion classes.
+- Settings, Output page: "WASAPI sync" (Auto, Events, Timer). Auto uses events and, if the driver sends no event for about three buffers twice in a row, switches to timer mode and logs it. "WASAPI format" (Auto = 32-bit float, or 16-bit). Buffer choices are now device default (about 10 ms), 20, 60, 100 and 200 ms; the default is 100 ms (a saved choice is kept).
+- Pause() now stops the device and Play() goes on from the same place. Exclusive timer mode uses the device's default period; exclusive event mode keeps period equal to the buffer.
+- WASAPI settings are labelled experimental.
+### Added
+- "WASAPI matrix test" (Settings, Output page): a short clean tone through 17 configurations (float or 16-bit, events or timer, buffers from device default to 200 ms, Windows converting or the device's own format, MMCSS off, device objects on the window thread like 1.1.3, NAudio's own WasapiOut, exclusive). After each, answer Clean, Static or Can't tell. The answers go into Copy audio info.
+- Copy audio info: live counters (wake-ups, times the buffer ran empty, event stalls, longest gap between wake-ups, longest fill, MMCSS result), what the output is running as, the current WASAPI settings and the matrix results.
+- The raw tone and matrix tone fade in and out (20 ms), so they make no click of their own.
+### Not verified
+- Built and tested on Linux only. The new tests cover the frame writer, the tone, the matrix list and the settings (537 checks pass); the Windows audio calls, MMCSS and the matrix window were compiled but never run, and nothing was heard on a real WASAPI device. Why 1.1.0 to 1.1.3 had metallic static on one USB sound device while other programs did not is still not proven.
+
+## 1.1.3
+### Changed
+- WASAPI now uses its own output code (src/DirectWasapi.cs) instead of NAudio's WasapiOut. Shared mode asks Windows for 48 kHz stereo 32-bit float (then a second float header, then 16-bit PCM) with AUTOCONVERTPCM and sample-rate conversion on, so Windows converts to the device. Event-driven, with a timer fallback if events fail. A fresh device object is used for each attempt. The old device-format path and Classic output remain as fallbacks.
+- Settings (F4), Output page: WASAPI mode, Shared or Exclusive. Exclusive tries 16-bit, 32-bit float and 24-bit at 48 kHz, retries with the aligned buffer size when Windows asks, and falls back to Shared.
+### Added
+- "Raw tone test" in Settings: a plain tone straight to the device, skipping the mixer.
+- "Copy audio info" in Settings: the device format, what was asked and what Windows answered.
+### Not verified
+- Built and tested on Linux only (tests cover the mixer and conversions, not the Windows audio calls). Not run on Windows, not heard on a real WASAPI device. The cause of the 1.1.2 static was not found by reading code; this release replaces the path and adds diagnostics.
+
 ## 1.1.2
 ### Fixed
 - WASAPI static: a device set to 24 bit in Windows (24-bit in 32-bit containers) got sound labelled wrongly and played constant loud static. DropDeck now writes true 32-bit PCM for it. Other formats are checked more carefully, and an unknown format falls back to a safe one.
