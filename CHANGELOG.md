@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.10
+### Changed
+- Delete bank and its files is now PERMANENT (the user's choice): the bank's folder no longer goes to the Recycle Bin, it is deleted for good and cannot be restored. The confirmation stays (Yes/No, warning), says the exact file count and that the files are permanently deleted and cannot be restored. The Main bank still cannot be deleted, and the folder path check stays.
+### Not verified
+- Built and tested on Linux only. The permanent delete itself is covered by an automatic check (the folder and everything in it is gone afterwards). Not run on Windows: the new confirmation text was compiled but never used on a real PC.
+
+## 1.1.9
+### Changed
+- Banks page fixes after the first try of 1.1.8: Rename, Remove from the list and Delete bank and its files no longer grey out; they are always clickable, and with the Main bank picked they say why it cannot be changed (before, the buttons looked gone whenever Main or nothing was picked).
+- Remove and Delete now work on the bank in use: DropDeck moves to the Main bank by itself first, instead of saying "Switch to another bank first." and making you switch and find the bank again (after which the buttons were greyed, which looked like the bank had lost the delete choice).
+- The bank list keeps the picked bank when it refreshes (by name, not by row), and refreshes when the Settings window is shown again, so a bank switch with Ctrl+Alt+1 to Ctrl+Alt+0 shows the right "(in use)" mark.
+- The Banks page help text now explains Delete bank and its files (missing in 1.1.8).
+### Not verified
+- Built and tested on Linux only. Not run on Windows: the changed buttons and the move-to-Main flow were compiled but never used on a real PC.
+
+## 1.1.8
+### Added
+- Delete bank and its files: Settings (F4), Banks page, "Delete bank and its files...". After a confirmation that says how many files the bank has, the bank's whole folder in Documents\DropDeck\Banks moves to the Recycle Bin (so it can be brought back until the bin is emptied) and the bank leaves the list. The Main bank and the bank in use cannot be deleted. The existing "Remove from the list" still only removes the bank and keeps its files.
+### Not verified
+- Built and tested on Linux only. Not run on Windows: the button, the confirmation and the Recycle Bin move were compiled but never used on a real PC.
+
 ## 1.1.7
 ### Added
 - Music fade-out: Settings (F4), Pad and players page, off as it comes. When it is on, the music keys fade out over the chosen length (0.5, 1, 2, 3, 5 or 8 seconds) instead of stopping at once when they stop (Enter, Backspace). Sound effects are not faded.
