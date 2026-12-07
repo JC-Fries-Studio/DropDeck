@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2.1
+### Changed
+- Pre-listen moved from the pad to the DJ decks, as the user wants it: the pad cue key (Ctrl+Shift+P) is gone. In the DJ window, Alt+[ puts Deck A on the headphones and Alt+] puts Deck B there: the deck plays on the pre-listen device before the crossfader, deck volume and master, so a track can be heard and beatmatched privately while the other deck plays live. The pre-listen device stays in Settings (F4), Output page, and the headphones output can never stall the live sound (a slow device just drops sound).
+### Not verified
+- Built and tested on Linux only. Two outputs at once, the headphones tap under load, and the new keys never ran on Windows or on real hardware.
+
+## 1.2.0
+### Added
+- Pre-listen (experimental, the user asked): a second output device, chosen in Settings (F4), Output page. Press Ctrl+Shift+P on the pad, then a pad key: that one sound plays on the pre-listen device only, never on the live output, and says so; pre-listen then disarms until armed again. The key is deliberately one-shot (a DJ cue check, then live) and clashes with no pad or DJ key. With no device chosen, or the device unplugged, Ctrl+Shift+P says so and arms nothing. The pre-listen output always uses the classic Windows path, next to any main output.
+### Not verified
+- Built and tested on Linux only. Never run on Windows: the second device opening, the classic-path device match by name, two outputs playing at once, and the new keys were all compiled and covered by automatic checks where possible, but never heard on real hardware.
+
+## 1.1.11
+### Fixed
+- DropDeck no longer makes the mic and audio of the whole PC cut out while it opens (the user reported this): sounds now load on at most 2 CPU threads instead of up to 6, the app is compiled ahead of time (ReadyToRun) so a launch no longer spends a burst on JIT, and the sound device opens off the UI thread so the window paints first.
+- The automatic update check when DropDeck opens now respects the same 23-hour throttle as the hourly checks. Before, every open spent a GitHub call, which used up GitHub's hourly allowance on shared internet connections (the user's rate-limit report). Manual checks stay immediate.
+### Not verified
+- Built and tested on Linux only. The startup changes were never run on Windows: the stutter itself only shows on a real PC, so the user should say whether the open is smooth now.
+
 ## 1.1.10
 ### Changed
 - Delete bank and its files is now PERMANENT (the user's choice): the bank's folder no longer goes to the Recycle Bin, it is deleted for good and cannot be restored. The confirmation stays (Yes/No, warning), says the exact file count and that the files are permanently deleted and cannot be restored. The Main bank still cannot be deleted, and the folder path check stays.

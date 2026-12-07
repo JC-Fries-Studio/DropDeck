@@ -8,9 +8,9 @@ Every part of DropDeck works from the keyboard with NVDA and JAWS. The interface
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.1.10-Setup.zip` (installer and docs), or the bare `DropDeck-1.1.10-Setup.exe`.
-- **Portable version:** `DropDeck-1.1.10-portable.zip`. Unzip anywhere, for example a USB stick.
-- `DropDeck-1.1.10-source.zip` and `SHA256SUMS.txt` (checksums for the downloads).
+- **Installer version:** `DropDeck-1.2.1-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.1-Setup.exe`.
+- **Portable version:** `DropDeck-1.2.1-portable.zip`. Unzip anywhere, for example a USB stick.
+- `DropDeck-1.2.1-source.zip` and `SHA256SUMS.txt` (checksums for the downloads).
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 
@@ -25,6 +25,7 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 - Equalizer (F11) for background music, YouTube and the Music Player.
 - Choice of output device, for example a mixer or USB sound card.
 - Banks: whole sets of pad sounds, switched in Settings or with Ctrl+Alt+1 to Ctrl+Alt+0, with export and import of a bank as one zip (own sound files, or settings only), and a delete that permanently removes the bank's files after a confirmation.
+- Pre-listen (experimental): a second output device, usually headphones. In the DJ window, Alt+[ or Alt+] puts that deck on the headphones, heard before the crossfader, so a track can be checked privately before it goes live.
 - Optional fade-out for the music keys (0.5 to 8 seconds).
 - Spoken feedback for every action, through the screen reader or the computer voice (SAPI) with its own voice, speed and volume, and a Quiet/Normal/Full choice. Ctrl+Shift+I says the last sentence again. F1 shows the full key list, also shipped as Shortcut keys.txt.
 - A starter set of 46 CC0 sounds (36 effects, 10 music loops).
@@ -32,11 +33,11 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.1.10-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.2.1-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 
 **Portable version**
-1. Unzip `DropDeck-1.1.10-portable.zip` anywhere.
+1. Unzip `DropDeck-1.2.1-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
