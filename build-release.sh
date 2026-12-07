@@ -3,7 +3,7 @@
 # Needs: .NET 10 SDK, nsis (makensis), zip. The starter MP3s are not in git: see tools/starter-sounds/README.md.
 set -e
 cd "$(dirname "$0")"
-V=1.1.6
+V=1.1.7
 export PATH="$HOME/.dotnet:$PATH"
 OUT="$(pwd)/out"
 rm -rf "$OUT" dist && mkdir -p "$OUT" dist/DropDeck
@@ -32,6 +32,6 @@ cp starter/CREDITS.txt "dist/setup/Sound credits.txt"
 (cd dist && mv DropDeck DropDeck-$V && zip -q -9 -r "$OUT/DropDeck-$V-portable.zip" DropDeck-$V && mv DropDeck-$V DropDeck)
 # The portable checksum is made after the portable zip exists: the portable update needs it on the release.
 (cd "$OUT" && sha256sum "DropDeck-$V-portable.zip" > "DropDeck-$V-portable.zip.sha256")
-zip -q -9 -r "$OUT/DropDeck-$V-source.zip" src tests tools starter/starter.txt starter/CREDITS.txt installer publish/README.txt publish/LICENSES.txt build-release.sh README.md LICENSE CHANGELOG.md docs RELEASING.md .gitignore \
+zip -q -9 -r "$OUT/DropDeck-$V-source.zip" src tests tools starter/starter.txt starter/CREDITS.txt installer publish/README.txt publish/LICENSES.txt publish/diagnose.bat publish/diagnose.ps1 build-release.sh README.md LICENSE CHANGELOG.md docs RELEASING.md .gitignore \
   -x '*/bin/*' '*/obj/*' 'tools/starter-sounds/raw/*' 'tools/starter-sounds/out/*'
 ls -la "$OUT"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.7
+### Added
+- Music fade-out: Settings (F4), Pad and players page, off as it comes. When it is on, the music keys fade out over the chosen length (0.5, 1, 2, 3, 5 or 8 seconds) instead of stopping at once when they stop (Enter, Backspace). Sound effects are not faded.
+- Banks: a bank is a whole set of pad sounds (the 36 effect keys, the 10 music keys, and the loop and overlap switches). The Main bank uses the two folders in Documents\DropDeck; up to 20 named banks each have their own two folders inside Documents\DropDeck\Banks for their own files, and a key without an own file plays the starter sound. Settings (F4), Banks page: switch, new (empty, or as a copy of the current bank), rename, remove from the list (files stay on disk), export (one zip with the bank's own sound files and its settings, or settings only) and import (adds the bank, files included). The starter sounds are never exported; an imported bank needs DropDeck 1.1.7 or newer. Ctrl+Alt+1 to Ctrl+Alt+0 switch to bank 1 to 10 of the list (in the DJ window Ctrl+Alt+7 to Ctrl+Alt+0 keep setting the stem levels).
+- Speech settings: Settings (F4), Speech page. Speak with the screen reader (as always) or with the computer voice (SAPI) with its own voice, speed and volume. Say how much: Quiet (only answers and problems), Normal (also what each action did), Full (also hints). Ctrl+Shift+I says the last sentence again, from any DropDeck window.
+- Deck time (DJ mode): Alt+T says the active deck's time: how far it is, and for a fully loaded track how long it is and what is left, and whether it is playing or paused. On an empty deck it says the deck is empty.
+### Not verified
+- Built and tested on Linux only. Not run on Windows: banks and their export and import, the speech page and the SAPI voice, the music fade-out, Alt+T, Ctrl+Shift+I and the two new Settings pages were compiled but never used on a real PC.
+
 ## 1.1.6
 ### Added
 - Remove song on each deck (DJ mode): Ctrl+Shift+[ for Deck A, Ctrl+Shift+] for Deck B, the Remove song button in each deck's group, or the REMOVE button in the DJ picture. The deck stops and is empty: loading, the AI stem job, the loop, cue, hot cues and any scratch are cleared, and DropDeck says "Removed <song> from Deck A. Deck A is empty." On an empty deck it says the deck is already empty.
