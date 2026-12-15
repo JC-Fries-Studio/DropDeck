@@ -1,5 +1,224 @@
 # Changelog
 
+## 1.2.19
+### Fixed
+- The EQ carried into the next song. DjDeck.Load puts the deck back to normal on every load: tempo, key lock, the trim, the filter, the seven effect toggles, the stem levels, the loop, the cue and the hot cues. The three EQ bands were not in that list, so a killed or boosted low, mid or high survived a load and was applied to the new track (src/DjDeck.cs, DjEq.Reset). Every load puts all three bands back to flat now, and a check kills the low band, loads another track and asserts that every band reads flat.
+### Not verified
+- Built and tested on Linux only (804 automatic checks). Not exercised here at all: the WinForms pages, the real audio devices, and the YouTube path.
+
+## 1.2.18
+### Changed
+- The level match is applied about a second into a load instead of at the end of it. The level is measured from the track's first 20 seconds as soon as those have decoded (Loudness.Measure takes a window, Loudness.LevelWindowSeconds), and the deck is trimmed the moment that number exists: LoadRules.ApplyTrimNow no longer waits for the whole load. The measurement itself costs 30 ms here. The same measurement rules, limits and spoken line apply. What it costs in accuracy: a track whose level changes after its first 20 seconds is matched on that intro. On a track with a 20 second intro 15 dB quieter than the rest, the first 20 seconds read -26.0 dBFS where the whole track reads -10.8, so the deck takes the +6 dB boost limit where the old whole-track figure would have cut 5 dB: about 11 dB louder than it should be. A quiet intro shorter than 20 seconds barely moves the figure, because the window then includes the body. If the first 20 seconds measure nothing at all, the whole track is measured at the end of the load and applied then, so a track that starts with silence is still matched (LoadRules.LevelFor).
+- Every AI stem piece was padded up to a whole 512-frame split, 11.9 seconds, before it went to the graph, however short it really was: a 3 second piece ran exactly the same tensor as a 12 second one, and the last piece of every track paid for a full split too. The graph only needs a piece whose length is a multiple of 64 frames, which is what a piece is padded to now (SpleeterStream.Analyze, SpleeterFront.PieceGranule). The first piece's graph cost fell from 2.53 s to 0.29 s here, and the whole job on a 30 second clip from 8.1 s to 6.3 s, about a fifth faster.
+- The first AI stem piece is about 3 seconds instead of 12 (SpleeterFront.FirstSplitFrames), so the first stems reach the deck about 0.8 s after the first 3 seconds of a track is decoded here (0.21 s to open the model session, 0.6 s to separate and resample that piece); they used to wait for a full 12 second piece. The rest fills in behind it as before, the cross-fade rule at a piece seam is unchanged, and both seams (the 3 second one and the 15 second one) are checked for an artifact in the automatic checks.
+### Known and accepted
+- The first 3 seconds of a track's stems are separated with a quarter of the context the rest gets, because the first piece is 3 seconds where the rest are 12, and that whole first piece sits inside the boundary's reach. The very start of the stems may therefore carry more bleed than the rest of the track. The automatic check measures that the seam is continuous, not how well that first piece is separated, so this one needs an ear: play the start of a track with one stem soloed.
+- A stem cache written by 1.2.17 keeps the seams it was written with. The cache is keyed by the model, not by the piece size, so a track separated before this version still has its old 12 second boundaries in the cached copy. The stems are right; separating the track again is what gives it the new seams.
+### Not verified
+- Built and tested on Linux only (801 automatic checks). Not exercised here at all: the WinForms pages, the real audio devices, the YouTube path, and how fast the first 20 seconds of a track actually decodes on his laptop, which is what now sets when the level is applied.
+
+## 1.2.17
+### Fixed
+- Level matching never ran: the trim was applied on the first tick where the deck could play, while the track's level was still unknown (NaN), which GainFor turns into a gain of 1, and the latch meant it never ran again. Every track went out unmatched and every ready sentence said "level as it is". It now waits for the level, once per load, and the sentence only speaks the gain when it is applied (LoadRules.ApplyTrimNow).
+- A music key skipped half a second at the six second mark from the second press on for any file not at 48 kHz: the cached prefix was skipped by seeking the reader with a 48 kHz frame count divided by the file's own rate (LoadRules.SkipSeconds).
+- A YouTube download that ended after a few kilobytes was taken as a good, very short load, and a refused one left a playable stub on the deck. A refused load now empties the deck whatever its length, with a sentence that says so; every other error keeps the sound that arrived and says where it stopped (LoadRules.ShortDownload, DjLoader.Refused, src/DjForm.cs).
+- The pre-listen tap could hand the same buffer out twice, and its full-queue return never ran because a DropWrite channel reports a dropped write as accepted; the recorder had the same dead check. Both now read the queue's own count, and the tap drops a wrong-size pooled buffer instead of recycling it (src/DjMixer.cs, src/DjRecorder.cs).
+- A loop that crosses the filled edge dropped out for 16 ms and ramped back over 20 ms on every pass, and a jump out of the filled part faded its outgoing half to silence. Such a loop now plays entirely on the live split, and the outgoing half of a jump is read with the stem level the old place had (src/DjDeck.cs).
+- The deck could read the stems for the tail of a block past the filled edge, and with key lock on it under-covered the WSOLA grains by 61 frames at 1x: the window is now speed * block + Tol + W (LoadRules.StemEdgeSpan).
+- The stem cache was keyed by the model's file name, so a renamed or replaced model could be read against an old cache; it is keyed by the model's hash now (SpleeterModel.Id).
+- The 79 MB model hash ran in the window's key handler and a wrong file was re-hashed on every load. It runs in the stem job now, and the answer is remembered either way (SpleeterModel.Verify).
+- A failed model download deleted its .part, so "it carries on from there" was not true; only a complete file that fails the checksum is deleted. A cancel during the hash no longer deletes a complete file.
+- The DJ window kept its 150 ms timer running for the rest of the session after any track that separated stems, and a load in progress did not keep it running at all, so a hidden window held back the ready sentence, the BPM and any failure (src/DjForm.cs; PageTimer.ShouldRun has a sixth input).
+- A failed re-prime left a music key saying "is still loading" for ever, and a re-prime that finished after a bank switch stored its error in the new bank (src/SoundBank.cs).
+- The deck line said "AI stems off" for a track that was too long, too big or too short, the picture kept drawing STEMS for ever after such a job, and a removed deck kept "AI stems ready" (LoadRules.StemStatus, DjForm.StemJobRunning).
+- A truncated model was announced as "not downloaded", which is wrong for someone who did download it; it has its own sentence now.
+- The prefix cache was never trimmed (2.3 MB per key, every bank switch adding up to ten); it is capped at 24 entries and cleared when the sound folders change.
+- The EQ made new filters every time it switched on, and the echo allocated a two-float array on every audio callback.
+- The start-up summary counted a key as in place merely because it was mapped, so it could say "36 of 36 are in place ... every file was checked" and then list two that could not load. The counts now come from a check that opens each file without decoding it, leaves OneDrive and network placeholders alone, and records what failed (src/SoundBank.cs, LoadRules.FileProblem). The sentence says what was checked: "every file on this PC was checked to be there; a file that lives only in the cloud is checked when it is first used. A sound is read when you first press its key, so a file that is damaged will say so then."
+### Changed
+- Every help text, README, published README and developer note describes Spleeter 4stems, not HTDemucs, and the dead "fast"/"full" model setting is gone.
+### Known and accepted
+- The pre-listen tap and the recorder still take the audio channel's internal lock on the audio thread. Removing it means replacing the channel with a lock-free ring, a design change rather than a fix; the cost today is one lock per device buffer, and no allocation.
+- With AI stems in use, a read window can mix up to five buffers instead of one, and up to three times per WSOLA grain. That is more work in the callback than 1.2.11, but no allocation. Noted, not optimised.
+- The stem edge check uses the block's speed from the previous block, so the first block of a hard scratch can read about 1.5 ms past the checked window.
+- Older than this batch, and the same shape as the loop case: a deck paused past the stem edge with a stem turned down keeps the live split running until a stem goes back to full. It costs CPU on a stopped deck, not sound.
+### Not verified
+- Built and tested on Linux only (793 automatic checks). Not exercised here at all: the WinForms pages, the real audio devices, the YouTube path, the start-up file check's disk IO, and a real session's jump cross-fade.
+
+## 1.2.16
+### Fixed
+- The pre-listen tap handed its finished buffer back to the pool on every dry read, because the buffer was left in `_cur` with `_pos >= _len`. One array could be queued dozens of times, dequeued twice and overwritten while the pre-listen thread read it, so the headphones repeated a chunk and stayed garbled. A buffer now goes back once, a `TryWrite` that finds the queue full returns its buffer instead of dropping it, and `Clear` pools the queued buffers instead of throwing them away (src/DjMixer.cs).
+- The short-download rule applied to local files and always blamed a download, so a file whose header overstates its length was refused. It is now YouTube only, and a second rule that does not trust the header at all refuses a stream that ends inside its first second, which covers the .opus case that reports no length (src/DjLoader.cs, DjLoader.ShortDownload).
+- The stall line watched the clip, which only moves in two-second steps of audio, so a slow but working download was called stopped. It now follows the bytes arriving in the stream (src/DjLoader.cs, src/ProgressiveStream.cs, src/DjForm.cs).
+- A finished stem job kept only "ready" or nothing, so a failure, "longer than 10 minutes" and "not enough memory" all lost their reason on the same tick they were spoken, and switching AI stems off left the deck saying "AI stems ready". The job's own status text is kept, and cleared when the setting goes off (src/DjForm.cs).
+- The deck's stem edge check covered the block's output frames, not the window it actually reads, which is about thirty frames further at 150 percent tempo and up to half a beat while scratching. It now covers the read window and falls back to the live split instead (src/DjDeck.cs).
+- A cancel during the model hash deleted a complete, valid .part, and the model was only sized before use, so a file damaged on disk afterwards failed inside ONNX. The part is deleted only when the hash was computed and wrong, and Find() now checks the hash, remembered per file size and time so a load does not re-hash 79 MB every time (src/SpleeterModel.cs).
+### Added
+- Checks for the pre-listen tap's pool: three rounds of eight blocks must arrive once each and in order, with 400 dry reads between rounds, and again after a clear (760 automatic checks in total).
+- Not covered by a check: the music key prefix skip and the short-download rule. Their files (src/AudioEngine.cs, src/DjLoader.cs) are not in the test project's compile list, and adding them drags the Windows audio and UI code in with them. Both were fixed and read carefully; neither has a test.
+### Not verified
+- Built and tested on Linux only. The YouTube path cannot be exercised here.
+
+## 1.2.15
+### Fixed
+- Music keys skipped half a second from the second press on, for any file not at 48 kHz: the cached prefix was skipped by seeking the reader to `frames / reader.WaveFormat.SampleRate`, where the frame count is in 48 kHz clip frames, so a 44.1 kHz file was moved 6.53 s instead of 6.00 s (src/AudioEngine.cs, SkipPrefix).
+- The resampler carry between stem pieces was computed as `count - (Guard - carryIn.Length)`, so from the second piece on it was the whole piece instead of the last 32 samples: every piece resampled twice the audio, rewrote the piece before it, and a loop inside the finished part did not sound the same on every pass while the job was still running (src/AiStems.cs). The job check now runs four pieces, because the bug only appears from the third.
+- A YouTube download that ended after 1 to 31 KB was treated as a good, very short load: the reader ended, the clip was marked complete and the deck said ready for a track with under a second of sound, which is what "does not play" sounded like (src/DjLoader.cs). A stream that ends under 80 percent of its known length is now a failure with a spoken reason.
+- A failed or timed-out model download deleted its .part file, so "it carries on from there" was not true; only a complete file that fails the checksum is deleted now (src/SpleeterModel.cs).
+- The DJ window kept its 150 ms timer running for the rest of the session after any track that separated stems, because the finished job was never let go; it is released once its closing sentence is said (src/DjForm.cs).
+- The deck could read the stems for the tail of a block past the filled edge, because the check used the last snapshot position instead of the block's own end; up to one device buffer of silence at the crossing (src/DjDeck.cs).
+- With the computer voice chosen, a SAPI failure was total silence; SapiSpeech.Say now reports whether it spoke and Speaker falls back to the screen reader (src/Speaker.cs).
+### Changed
+- The last piece no longer claims the whole track: FilledFrames stops where the last write actually stopped (a few samples short).
+- The separation keeps one RunOptions for the engine instead of making one per piece and never disposing it, which the 1.2.13 notes claimed had stopped. The headphone tap reuses its buffers instead of allocating on the audio thread. Space plus the arrows still scratch while the hand is on the record, even when a slider has the focus.
+### Not verified
+- Built and tested on Linux only (756 automatic checks, the job check now four pieces long). The YouTube path cannot be exercised here: the short-download failure is covered by reading the code, not by a test against a real stream.
+
+## 1.2.14
+### Fixed
+- The deck was told a piece of the separated stems was ready as soon as the first stem (vocals) had been written, because the filled edge moved inside the per-stem loop. The deck cross-faded to the real stems there while drums, bass and other were still zero, so one stem played alone for a second or two, unasked. The edge now moves once, after all four stems have the piece, and only as far as the shortest of them reached (src/AiStems.cs, StemJob.Separate).
+- A YouTube song loaded in the DJ window could sit silent with nothing said: the wait for the first audio had no limit. It now gives up after 30 seconds with a spoken reason (src/DjLoader.cs, src/ProgressiveStream.cs), and a download that has not moved for 15 seconds is said out loud once instead of nothing (src/DjForm.cs).
+### Added
+- A check that reproduces the one-stem bug: it watches the filled edge while the real model fills it and asserts that no stem is still empty below the edge when that stem does hold sound in the same stretch of the finished track. It fails without the fix (2 of 2 edges, one stem at 0 percent of its final level) and passes with it.
+- The log now names every child process with how long it ran, every page shown, which deck loaded which track and from where, and why no stem job started, so a report like "something happened on a load" can be settled from the log alone.
+### Not verified
+- Built and tested on Linux only (756 automatic checks). The YouTube path could not be exercised here at all: the fix makes the failure loud and names it, but whether his YouTube loads then play depends on what the log shows.
+
+## 1.2.13
+### Changed
+- The C# half of the separation is faster. The render pass does one forward transform per frame and reuses it for all four stems and both channels (it used to transform per stem per channel); the mask pass runs once per frequency bin with no per-piece power array; the resampler clamps its input range once per output sample instead of per tap and interpolates in single precision.
+- Measured on one core of the Linux sandbox, 30 s stereo clip at 48 kHz: analyze 0.10 s, the ONNX graph 2.15 s, mask and inverse 0.65 s (was 1.56 s), resample up 1.49 s (was 1.96 s), resample down 0.40 s, whole job 6.1 s = 4.9x realtime (the 8.0 s figure quoted for 1.2.12 came from a 2 second polling loop in the test harness, so it overstated the work; the same harness now reports 6.1 s).
+### Not verified
+- Built and tested on Linux only (754 automatic checks, including the separation path against the real model). The graph is 2.15 s of the 6.1 s and is inside the ONNX runtime, not this code, so most of what is left is the model itself on one core. No listen was done on Windows.
+
+## 1.2.12
+### Changed
+- AI stems use Spleeter 4stems (Deezer Research) instead of HTDemucs, which is gone from the app entirely. The Spleeter paper states that the source code and the pre-trained models are MIT; the Demucs author states that his weights are for scientific use only, which was the reason to drop them from a closed-source installer.
+- The model file is an unofficial ONNX conversion made here from Deezer's official v1.4.0 release (4stems.tar.gz, SHA-256 3adb4a50dfaa8... see LICENSES.txt for the full value), 78,813,355 bytes fp16, SHA-256 4b95e517521deb (full value in LICENSES.txt). It is not endorsed by Deezer and it is not included: it is downloaded once, only when the user asks, with the size spoken first, resumed where the connection drops, and checked against the pinned SHA-256 before it is used.
+- Stems are now ready a second or two after a track loads instead of after the whole track has been separated: the separation fills them a split (about 12 s) at a time, the deck plays the real stems where they are ready and the live split where they are not, and the two cross-fade over 10 ms at the edge. The filled edge only moves forward, so a loop inside the filled part sounds the same on every pass.
+- Much less memory: the 44.1 kHz copy of the track, the four 16-bit stems and one split of working buffers, about a third of what the old path needed for the same track.
+### Fixed
+- The resampler between the model's 44.1 kHz and the deck's 48 kHz keeps its filter carry across the split boundary, per channel, so there is no artifact every 12 seconds.
+- The download reports progress a whole percent at a time and at most once a second, so the spoken line cannot chatter; a cancel or a failure keeps the part file so the next try carries on from there.
+### Removed
+- The Demucs engine, its model entry and its model download.
+### Not verified
+- Built and tested on Linux only (754 automatic checks, including the whole C# separation path against the real model: the four stems add back up to the track and the split boundary leaves no artifact). The realtime factor was measured here, on one core of a Linux sandbox, and says nothing about his laptop; the Windows-only parts and a real listen were not done.
+
+## 1.2.11
+### Added
+- Every track is level-matched as it loads. The deck measures the track (400 ms blocks, gated and silence-trimmed, 750 blocks at most) and applies one gain to bring it to -16 dBFS, never more than 9 dB quieter or 6 dB louder, and the ready sentence says it in words ("level matched down 3 dB", or "level as it is"). The starter loops measure -14.5 to -16.6 dBFS, so they are turned by -1.5 to +0.6 dB. The master limiter is unchanged.
+### Changed
+- AI stems: how much memory the separation needs is worked out before it starts (about 870 MB for a 5 minute track, 1.6 GB for 10 minutes). When the machine cannot spare it, the live split stays and DropDeck says so, instead of the machine going into the page file for two minutes.
+- AI stems: one thread while a deck is playing, and the ONNX session no longer spins its threads while they wait, so the sound does not stutter while a track is being separated.
+- AI stems: the buffers on the way back to 48 kHz are reused instead of a new set for every stem, and the resampler writes into the stem itself instead of a temporary it then copies, which takes about 200 MB of garbage and two full-length arrays per track off the separation.
+### Fixed
+- Switching AI stems off in Settings left the decks on the old stems until the next song, and the separation that was already running kept running. Now the job is stopped and the decks go back to the live split at once.
+- The live split was cut, not faded, when the AI stems arrived: the split path is 16 ms behind the track, so the cut stepped the sound by a whole delayed block (a click). It now fades out over 20 ms.
+- A song that failed to load left its separation job running to the end for a track nobody would hear.
+- Two YouTube uploads with the same title and length shared one saved stem set, so the second one played the first one's stems. The video id is part of the saved name now.
+- A separation that was cut off left its half-written file in the stem cache for good; it is deleted when the write fails and swept up later if the app died mid-write.
+- The deck is told about the stems as soon as they are separated, instead of after the whole copy was written to the disk, so the real stems come in seconds earlier on a slow disk.
+- The separation used to say "longer than 10 minutes" by looking for those words in its own status line; the job now reports why it did not run (too short, too long, not enough memory) as a fact.
+- The invalid-number check ran on the first 7.8 second piece only; every piece is checked now.
+- Recording a mix made a new buffer for every block of sound on the audio thread; the buffers are reused now.
+- The AI library's run options were made and thrown away for every piece.
+### Not verified
+- Built and tested on Linux only (733 automatic checks). The loudness numbers come from the starter loops measured here; the AI stems path needs the model and a real listen, and the Windows-only parts (the device, the voices, the window's first paint) were not measured.
+
+## 1.2.10
+### Changed
+- DropDeck no longer decodes all 46 starter sounds when it opens. Each effect key decodes its own file the first time it is pressed (a few tens of milliseconds) and keeps it; the music keys are primed at start as before. Decoding everything at every start cost about 3 seconds of two cores, which is what made the whole PC feel slow while DropDeck opened.
+- The first update check moved from 20 seconds after start to 90, so it no longer lands on top of the startup work.
+### Fixed
+- No child process at start: DropDeck used to run `yt-dlp --version` on every open (a 17 MB program whose answer was thrown away). The real yt-dlp start still happens on the first song.
+- The computer voices are no longer listed at every start (that creates a SAPI object and loads the speech stack). They are read when the Speech page of Settings is shown.
+- Media Foundation is started on the background thread that opens the sound device, not in the window's constructor, so it no longer delays the first paint.
+- The DJ window's 150 ms timer stops when the DJ page is hidden and starts again when it is shown. It keeps running, at 400 ms, only while automix or a recording needs it. Before, it ticked all session after the first F12.
+- A music key that has stopped is primed again from a cache of its decoded first seconds, keyed by file and modification time, instead of being decoded again.
+- Loading a YouTube result onto a deck left the keys in the search box, so the deck keys (and the bracket keys for the decks) went into the box instead of playing. Now the keys go back to the deck that got the song, DropDeck says so and names the deck, the search text stays for the next pick, and Ctrl+Y goes back to the search. The only other text box on that page is the read-only status line, so it is the only place this could happen.
+- DJ window, from the review: automix no longer throws on a short fade (a 2 or 4 beat fade above about 80 BPM left two tracks playing with no crossfade, and the throw skipped the rest of the DJ tick); Alt+V turns a fade around; a cued deck is never left stranded when the headphones device closes; switching decks lets go of a scratch; Space no longer presses a focused button (only Enter does); the Transformer scratch taps sixteenth notes, not 32nds; the mixer shows the crossfader's final place after automix; the recording keeps its time while both decks are empty; a lone Ctrl no longer runs the pad's panic from the DJ window.
+- The crossfader is constant power with no lift in the middle, as he chose: both decks sit at -3 dB at the centre, the ends still cut exactly, and the +6 dB bump that clipped and pumped is gone.
+- Every load starts from normal, as he chose: tempo, key lock, the effect toggles, the filter and the stem levels go back to their defaults when a track is loaded onto a deck.
+### Not verified
+- Built and tested on Linux only (the automatic checks). The startup timing above was measured on Linux; the Windows-only parts (Media Foundation, the device and voice enumeration, the window's first paint) and the music-key priming could not be measured here, and the priming change needs a real listen on Windows.
+
+## 1.2.9
+### Fixed
+- A settings file that could not be read is now said out loud once at start, in plain words: "Your settings could not be read, so DropDeck started with the default settings. Your old file is kept as settings.json.bad in <folder>." Before, DropDeck started with the defaults and said nothing, so a damaged file, or one written by a different version, looked like DropDeck forgetting every bank, sound and device choice on its own.
+- A recording that stops on its own now says so, and the window stops offering "Stop the recording": a file that could not be written (disk full, folder removed, permission) and the largest-WAV-size limit (about 6 hours) are reported. Before, only a queue that overflowed was reported, so a writer that failed stayed silent for up to a minute of queued sound and the size limit was never mentioned at all.
+- The feedback window's message box turns read-only the moment the message is sent, so nothing typed in the last moment before it closes is thrown away.
+### Added
+- LICENSES.txt now names the .NET runtime DropDeck carries inside DropDeck.exe (MIT, Copyright (c) .NET Foundation and Contributors), and the runtime's own third-party notices ship next to it as "Third-party notices (.NET).txt": in the portable folder, in the Setup zip and in the installed folder, and the uninstaller removes it. LICENSE section 3 names .NET as well.
+### Not verified
+- Built and tested on Linux only. The start-up sentence, the recording messages and the read-only box never ran on Windows.
+
+## 1.2.8
+### Added
+- About page (F10, and the About button beside Settings): the app name and version, "Made by JC Fries Studio", the licence in one line, the credits for every part written by other people, and two buttons. Contact developer opens https://github.com/JC-Fries-Studio/DropDeck/issues; Send feedback or make a request opens https://github.com/JC-Fries-Studio/DropDeck/issues/new. The wording and links live in `src/AboutInfo.cs`, the page in `src/AboutForm.cs`. No mail address and no person's name appear anywhere in it. The text is in a read-only box, so a screen reader reads it line by line; Escape goes back to the pad.
+- Feedback window, opened by "Send feedback or make a request" on the About page: one message box (focused when the window opens) and Send, which posts the app, the version and the text to JC Fries Studio and nothing else (`src/Feedback.cs` holds the post and its single endpoint constant, `src/FeedbackForm.cs` the window). Send turns itself off while the message is on its way; the outcome is shown in a status line and spoken. "Contact developer" still opens https://github.com/JC-Fries-Studio/DropDeck/issues.
+- The key list (F1, and Shortcut keys.txt) names F10.
+### Not verified
+- Built and tested on Linux only. The About page never ran on Windows.
+
+## 1.2.7
+### Changed
+- New license: DropDeck is now free to download and use but not open source (the DropDeck License, in LICENSE.txt, installed next to DropDeck.exe). Using it is allowed, including at paid events; selling it, redistributing it, changing it and reverse engineering it are not. The MIT License of 1.2.6 and earlier stays in force for those versions, which cannot be taken back.
+- Setup shows the license and asks you to accept it before installing (silent installs, such as the auto-update, skip the page as before).
+- LICENSES.txt keeps every third-party notice and its title line no longer says 1.1.3.
+- A source zip is no longer published with a release.
+### Fixed
+- Autoplay follows the last search only while the song playing came from it. A song played from the results list, or a song autoplay took from the search, keeps the search going; anything else (a pasted link, Up next, History, a related song) goes back to YouTube's related songs. With the option off, the search is never used, and a lined-up search pick is dropped the moment the option is turned off.
+- A search pick that cannot be played is removed from the search list, so autoplay moves on instead of trying the same song for ever; after three failures in a row the search is left alone and related songs are used.
+- Typing a new search no longer drops the next song autoplay has already lined up, unless the search can really change what comes next (the option is on and the playing song came from the search).
+- Search picks skip other versions of the same song: the bracket part of a title (official video, lyrics, remix, sped up, 8D) is ignored when comparing, so one song is not played five times.
+- DropDeck log.txt records, for every song, whether the search or the related songs picked it.
+### Not verified
+- Built and tested on Linux only (684 checks, including new ones that prove the search is never consulted when the option is off). The autoplay changes and the new Setup license page never ran on Windows with real YouTube songs.
+
+## 1.2.6
+### Fixed
+- YouTube autoplay crossfade (the user's report: when a song ends by itself, the next autoplay song started after the end with no overlap, while Next and Enter on a result crossfaded). The next song is now lined up 45 seconds before the crossfade point instead of 25. A lined-up autoplay song is kept when the user seeks or changes the crossfade length; it is dropped only when autoplay or repeat is turned over. When the next song is still not ready, DropDeck says "Crossfade skipped: the next song was not ready in time."
+### Added
+- Autoplay follows the last text search (Settings, YouTube and players page, "Autoplay follows my last search", On by default; Off = the 1.2.5 related-songs behavior). A background search with the typed text picks songs not yet played, skipping duplicates and the playing song, with no length limit; related songs are the fallback. The seed lives only while the app runs.
+- DropDeck log.txt notes YouTube tracks over one hour with a memory estimate.
+- DropDeck log.txt records every YouTube song change: autoplay list time, when the next song was lined up and ready, seconds left on the old song, crossfade length and whether they overlapped, so a remaining miss can be traced.
+### Not verified
+- Built and tested on Linux only. With fake sources an autoplay change crossfades on time (new checks); the real cause on the user's PC is not proven, it may be the late next song this release moves earlier. The log will show.
+
+## 1.2.5
+### Changed
+- Escape in Settings, YouTube, the Music Player and the Equalizer goes back to the page they were opened from (the DJ window, for example), or to the sound pad when opened from the pad. Escape in the DJ window still goes to the pad.
+- Settings is tidied into seven pages: Output, Speech, Sound pad, Banks, YouTube and players, DJ, Updates. WASAPI options are grouped under one heading at the bottom of Output (the "(experimental)" word is on the heading, not on each label). The pre-listen device label says "(headphones)" and its explanation moved to the DJ page. "Keep sounds playing when switching banks" moved from Banks to Sound pad. Crossfade between songs, seek step and "Say Now playing" moved to YouTube and players. Speech starts with "Say how much". The saved settings keep their names and values.
+- Output device and Pre-listen device lists: each item starts with the bare device name (a leading status word such as "Playing" is taken off), so the first letter jumps to it.
+- Settings opens faster: the device list, the computer voice list and the saved-stems size are read in the background. DropDeck log.txt records page build and show times.
+### Fixed
+- DJ deck, YouTube load: a later load on the same deck is no longer overwritten by an earlier, slower one. A song that was loading is not swapped in when the deck started playing and can be heard meanwhile. The "do it again within 4 seconds" warning and load errors are spoken with Quiet speech too.
+### Not verified
+- Built and tested on Linux only. The device name cleanup is covered by automatic checks. The Escape return, the layout, the background loading and the DJ load changes never ran on Windows with a screen reader.
+
+## 1.2.4
+### Added
+- "Keep sounds playing when switching banks" (Settings, F4, Banks page), ON as it comes, also on existing installs that never had the choice: the pad sound effects and music keys keep playing over a bank switch (the user's request). The overlap options still decide what the next key press stops: with overlap off, a new effect or music key stops the one still playing from the other bank; with overlap on they stack. YouTube, the Music Player and the DJ decks always kept playing over a bank switch and still do. Turn the option off for the old behavior (a bank switch stops the pad sounds).
+### Not verified
+- Built and tested on Linux only. The setting (default, save/load, old files) is covered by automatic checks; the bank switch with sounds playing never ran on Windows or on real hardware.
+
+## 1.2.3
+### Changed
+- Pre-listen is now private, as the user wants: while a deck is on the headphones (Alt+[, Alt+] or Ctrl+H) it leaves the live mix and the mix recording, and is heard only on the pre-listen device. The same key brings it back to the normal crossfader path. DropDeck says "Deck X is on the headphones only" and "Deck X is back on the live mix". With no pre-listen device open, the key says so and does not mute the deck.
+### Not verified
+- Built and tested on Linux only. The off-the-live-mix behavior and the headphones tap are covered by automatic checks, but two sound outputs at once never ran on Windows or on real hardware.
+
+## 1.2.2
+### Fixed
+- The pre-listen keys did nothing but the Windows ding (the user's report). The keys are now heard however Alt arrives: AltGr (which Windows reports as Ctrl+Alt) and Alt+Shift used to fall through to silence; any Alt+[ or Alt+] now puts that deck on the headphones. Ctrl+H is a new pre-listen key for the active deck that needs no Alt at all.
+- Pressing Alt+[ or Alt+] on the main pad window now answers that the pre-listen keys work in the DJ window (F12), instead of the Windows ding.
+- Every pre-listen message (the headphone answers, the guidance when no device is chosen, and "Pre-listen plays on ..." when the device is picked in Settings) is now Essential speech, so it is spoken even with speech verbosity on Quiet.
+- Every key the DJ window receives is written to the log ("DropDeck log.txt") with what it did, so a "this key does nothing" report can be checked from the file.
+- Settings (F4): if listing the sound devices fails, the device lists no longer stay silently near-empty; the failure is logged and spoken.
+### Not verified
+- Built and tested on Linux only. The new keys and messages were never run on Windows or on real hardware.
+
 ## 1.2.1
 ### Changed
 - Pre-listen moved from the pad to the DJ decks, as the user wants it: the pad cue key (Ctrl+Shift+P) is gone. In the DJ window, Alt+[ puts Deck A on the headphones and Alt+] puts Deck B there: the deck plays on the pre-listen device before the crossfader, deck volume and master, so a track can be heard and beatmatched privately while the other deck plays live. The pre-listen device stays in Settings (F4), Output page, and the headphones output can never stall the live sound (a slow device just drops sound).

@@ -50,12 +50,11 @@ If `git remote add` says the remote already exists, type `git remote set-url ori
 3. Release title: DropDeck 1.1.6
 4. Description: the release notes. DropDeck shows them in its update message, so plain short lines read best. For example:
    Classic Windows output is the default again and WASAPI is an experimental option. New WASAPI sync and format choices, a WASAPI matrix test and a more detailed Copy audio info in Settings.
-5. Attach the files. Press "Attach binaries by dropping them here or selecting them" and choose these five files. Do not rename them:
+5. Attach the files. Press "Attach binaries by dropping them here or selecting them" and choose these four files. Do not rename them:
    - DropDeck-1.1.6-Setup.exe (from inside DropDeck-1.1.6-Setup.zip; unzip it first)
    - DropDeck-1.1.6-Setup.exe.sha256
    - DropDeck-1.1.6-portable.zip
    - DropDeck-1.1.6-portable.zip.sha256
-   - DropDeck-1.1.6-source.zip (optional)
 6. Leave "Set as a pre-release" unchecked. Keep "Set as the latest release" checked.
 7. Wait until every file has finished uploading, then press Publish release.
 
@@ -88,5 +87,6 @@ Rules DropDeck's updater relies on:
 - The checksum file is named exactly like the installer plus .sha256, and holds its SHA-256 (the build script makes it). If you make it by hand on Windows: `certutil -hashfile DropDeck-1.3.0-Setup.exe SHA256` and save the hash line in the .sha256 file. A file named SHA256SUMS.txt listing the Setup also works.
 - The portable zip is DropDeck-<version>-portable.zip and its checksum file the same plus .sha256. Since 1.1.5 a portable DropDeck updates itself from these two files; without them it cannot update.
 - Drafts and pre-releases are ignored. Only the release marked Latest counts.
+- Since 1.2.7 DropDeck is not open source. Never upload a source zip, the code, the developer notes or the build script. The repository holds only the read me, the license, the changelog and this file, and a release carries only the four files above.
 
 Within about a day, every DropDeck with automatic checks on will offer the update. Settings (F4), Updates page, Check for updates now (Alt+U) finds it right away.

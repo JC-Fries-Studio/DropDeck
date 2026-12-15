@@ -1,21 +1,60 @@
-MIT License
+DropDeck License
+Copyright (c) 2026 JC Fries Studio. All rights reserved.
 
-Copyright (c) 2026 JC Fries Studio
+DropDeck is free to download and use, but it is not open source. This license
+says exactly what you may and may not do with it.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. What you may do
+You may download and install DropDeck on any number of computers you own or use.
+You may use it for anything you like, including at paid events, in your own DJ
+work, in a venue, a school or a business. Earning money with DropDeck is allowed.
+Selling DropDeck itself is not.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. What you may not do
+a. You may not sell, rent, lease or otherwise charge anyone for DropDeck, and you
+   may not include it in anything you sell.
+b. You may not give, share, upload, publish or redistribute DropDeck or any part
+   of it. Anyone who wants it downloads it from the official page.
+c. You may not change, translate or patch DropDeck, and you may not make a
+   modified version of it or share one.
+d. You may not reverse engineer, decompile or disassemble DropDeck, or try to get
+   its source code, except where the law says you may do so whatever this license
+   says.
+e. You may not remove or hide this license, the copyright line, or the
+   LICENSES.txt file that comes with DropDeck.
+f. You may not use the names DropDeck or JC Fries Studio, or their logos, in a way
+   that suggests you made DropDeck or that JC Fries Studio approves of you.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Parts written by other people keep their own licenses
+DropDeck contains code written by other people: the .NET runtime it brings with it (MIT), NAudio, NLayer, NVorbis and ONNX
+Runtime (MIT), Concentus and the Opus library (BSD 3-Clause), and the demucs-onnx FFT code (MIT). Their licenses are printed in full in LICENSES.txt, and the notices for the code inside the .NET runtime are in "Third-party notices (.NET).txt"; both files are installed next to DropDeck.exe and they stay in force. Nothing here takes away a right their authors give you, and where their license and this one disagree about their code, theirs wins. The starter sounds are CC0 recordings from Freesound and you may use them freely.
+
+4. Tools DropDeck downloads for you
+yt-dlp and Deno are not part of DropDeck. DropDeck downloads them from their own
+authors the first time you use the YouTube player, and they keep their own
+licenses (yt-dlp: The Unlicense; Deno: MIT).
+
+5. The AI stem model
+The HTDemucs model is not included. If you choose to download it, its license is
+not clear, so use it for personal, non-commercial use only.
+
+6. Music and YouTube
+Music you play through DropDeck belongs to its owners. Playing it at a public or
+paid event may need a license where you are. YouTube and YouTube Music are
+trademarks of Google LLC. DropDeck is not made by or connected with Google.
+
+7. Updates
+DropDeck may check for and install a newer version from its official release page.
+A newer version may come with a new license, and that license applies from then on.
+
+8. No warranty
+DropDeck comes as it is. To the extent the law allows, JC Fries Studio gives no
+warranty of any kind and is not liable for any loss or damage that comes from
+using DropDeck or from not being able to use it, including lost or damaged audio,
+recordings, settings or files. Keep your own copy of anything you cannot afford to
+lose.
+
+9. Ending this license
+If you break these terms, your right to use DropDeck ends, and you must stop using
+it and delete it. The parts about other people's licenses, warranty and liability
+stay in force after that.
