@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2.33
+### Added
+- The Mix monitor: a second destination for the whole mix, so the output device can go to a virtual cable for streaming while he still hears what he is playing. `AudioEngine.StartMixMonitor`/`StopMixMonitor`, its own stream on its own device, a list on the Output page under the output device with Off first, and `Settings.MixMonitorDeviceId`.
+- `MixTap`: the master's second tap. It sits inside the recorder's tap, so the Mix monitor hears exactly what goes out and is itself never recorded, and it can never be a mixer input. Its dropped count is in the audio info line, so a crackle on the monitor can be told apart from a problem in the mix.
+- `MixMonitorRules`: the two rules the Mix monitor obeys, in one place the tests compile. `SameAsOutput` refuses the output device itself, because the same mix twice about 40 ms apart is a flanged duplicate with no legitimate version. `VoiceDoubled` finds the one new doubling this feature creates: the voice on air, with the microphone monitor on the Mix monitor's device.
+- `MixMonitorLost`: a Mix monitor device that stops says so once, clears its own state and takes nothing else with it; the output, the recording and the microphone keep running.
+- A help topic, Streaming: the cable, the output device, the Mix monitor, the Ctrl+T check, and the two things a DJ would otherwise read as a bug, that a cued deck is not in the Mix monitor, and that the monitor is a few tens of milliseconds behind and drifts against a second sound card.
+### Changed
+- The microphone page's warning now names both ways the voice can be heard twice: on the output device, and on the Mix monitor's device when the voice is on air. It is worked out when the page opens as well as when a device is chosen, and choosing a device says only what happened to it, so the same sentence is never read twice.
+- About and credits and Terms and licenses are the last two topics in the help list, after the shortcut categories.
+### Fixed
+- Nothing else in 1.2.32's behaviour changed; the four destinations (output, Mix monitor, pre-listen, microphone monitor) each have their own stream, their own stop handler and their own state, and a change to one does not rebuild another. The Mix monitor opens idempotently, so an output device change or a revisit to Settings does not reopen it.
+- The pre-listen now lets go of its device when that device stops, the way the output, the monitor and the Mix monitor already did: its stream, its id and its name are cleared, the voice tap is recomputed, the error is kept, and it says once that the headphones are not playing and where to fix it. In 1.2.32 it kept saying the headphones were open after the device had gone.
+- The Mix monitor's same-device rule compared the chosen output device id with the Mix monitor's, so with the output left on the Windows default (no id at all) the rule could never fire; it now compares against the device that is really playing. The other two same-device rules use the same value, and the ids are compared without case.
+### Not verified
+- Built and tested on Linux only (1013 automatic checks, 24 of them new: the tap in both states, a read at a non-zero offset, every branch of the two rules including the case of the ids and a Mix monitor that is not open, and the source checks that the pre-listen lets go of its device and that all three same-device rules compare against the device that is really playing). The Mix monitor has not been opened on a Windows sound card, no second stream has been heard, and what NVDA says while a device is chosen has not been heard.
+
 ## 1.2.32
 ### Added
 - `HelpForm`: F1 opens one help window, and it is the only place help lives. A search box filters the list by title as he types; the list holds the topics; the right-hand side is a read-only text he reads with the arrow keys. Enter or Tab moves into the text, Back returns to the previous topic, Escape in the search box clears it and Escape anywhere else closes the window. Nothing is spoken when he lands on a topic: the reader announces the list item itself, so the same words are never said twice.
