@@ -1,6 +1,6 @@
 # DropDeck
 
-Accessible soundboard and DJ app for Windows: keyboard-first, spoken feedback, per-deck volume, effects, stems, and YouTube loading.
+Accessible soundboard and DJ app for Windows: keyboard-first, spoken feedback, per-deck volume, effects, stems, YouTube loading, and a microphone you can talk over the mix with.
 
 Every part of DropDeck works from the keyboard with NVDA and JAWS. The interface is in English.
 
@@ -8,8 +8,8 @@ Every part of DropDeck works from the keyboard with NVDA and JAWS. The interface
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.2.19-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.19-Setup.exe`.
-- **Portable version:** `DropDeck-1.2.19-portable.zip`. Unzip anywhere, for example a USB stick.
+- **Installer version:** `DropDeck-1.2.30-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.30-Setup.exe`.
+- **Portable version:** `DropDeck-1.2.30-portable.zip`. Unzip anywhere, for example a USB stick.
 - `SHA256SUMS.txt` (checksums for the downloads).
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
@@ -34,11 +34,11 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.2.19-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.2.30-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 
 **Portable version**
-1. Unzip `DropDeck-1.2.19-portable.zip` anywhere.
+1. Unzip `DropDeck-1.2.30-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
