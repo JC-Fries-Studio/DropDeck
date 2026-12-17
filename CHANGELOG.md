@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.2.32
+### Added
+- `HelpForm`: F1 opens one help window, and it is the only place help lives. A search box filters the list by title as he types; the list holds the topics; the right-hand side is a read-only text he reads with the arrow keys. Enter or Tab moves into the text, Back returns to the previous topic, Escape in the search box clears it and Escape anywhere else closes the window. Nothing is spoken when he lands on a topic: the reader announces the list item itself, so the same words are never said twice.
+- `HelpCatalog`: the how-to topics in his words and his order (Getting started, The sound pad, Your own sounds, Music keys, Banks, YouTube, Music Player, DJ decks, Microphone, Equalizer, Settings, Speech, Updates and files, Problems), then About and credits, Terms and licenses, then one topic per keyboard-shortcut category, generated from `KeyCatalog` and `DjKeys.Help` so the window, F1's text file and the read me cannot disagree.
+- Terms and licenses: the license in plain words, the full terms and the third-party notices read from the two files that ship (`LICENSE.txt`, `LICENSES.txt`), wrapped so no paragraph is read in one breath, with the YouTube trademark line and the Spleeter paragraph that used to be in About. Everything is read in the window; nothing in the app opens or names a file.
+- The help window carries the two routes a person uses to report a problem, on every topic: Send feedback, and Contact developer, which opens the issues page.
+### Changed
+- About is no longer a window and F10 is gone. Its content became two topics: About and credits (five lines: the name and version, made by JC Fries Studio, the license in one sentence, the credits, and the two tools DropDeck downloads) and Terms and licenses. The main window's About button opens Help at About and credits, the Settings button that opened the key list opens Help, and the DJ window's Help button and F1 open Help at the DJ topics.
+- The Problems topic ends with the issues page address, so the link that lived in About is still there for someone who would rather write it there.
+- "The active player" is defined again in the fixed prose of the key list: it was defined in 1.2.30 and the generator had nowhere to put the sentence, so it fell out.
+- The pad's heading now says Escape comes back to it twice from Help, which is what happens when Help was opened from the DJ window.
+### Fixed
+- `AudioEngine.Dispose` did not stop the monitor output stream: the one stream 1.2.31 added was the one Dispose forgot.
+- `VoiceHeard` said the voice is heard whenever a monitor stream was open, but in "on air only" the bus writes nothing to that stream, so an open stream was not a voice in it.
+- `UpdateVoiceTapOpen` repeated `VoiceHeard`'s expression instead of asking it.
+- `ApplyVoiceRoute` discarded the result of rebuilding the pre-listen stream, so a stream that failed to reopen took the decks off the headphones without a word. It returns the sentence now, and `MainForm.ApplyMicSettings` says it once for every caller.
+- The About window's own text, which listed the credits and the terms in one paragraph block, is gone with it; the same notices are in `LICENSES.txt`, which ships, and are now read in the window.
+### Not verified
+- Built and tested on Linux only (989 automatic checks, 58 of them new since 1.2.31's 931: the help catalog's titles and order, the shortcut topics, the search in both directions, the numbering, the terms read from files that exist and from files that do not, the About page's five lines, the window's Enter and Tab rules with no default button, and the windows that reach the shortcut table). The window has not been opened on Windows: what NVDA and Narrator announce as he moves through the list and the search box, whether the "No topic matches." sentence is picked up at all (it is raised on the list while the search box has the focus; the fallback is to raise it on the search box), whether the layout holds at his text size, and whether anything in it needs a mouse are all unverified here.
+
 ## 1.2.31
 ### Added
 - `GlobalKeys`: the global shortcuts are one table now (key, action, the sentence the key list shows, and its category), and `MainForm` dispatches from it through `DoGlobal`. Before this the dispatcher was a `switch` in `MainForm.HandleShortcutCore` and the list was a literal in `KeyListText`, so the two could disagree, and they did: the numeric keypad keys and Ctrl+Enter in the feedback window were missing from the list, and Ctrl on its own was listed as a global key when it only stops the effects on the pad. `GlobalKeys.Find` answers for the ten bank keys (Ctrl+Alt+1 to Ctrl+Alt+0, one row in the list, ten keys in the app) and for nothing else: Ctrl+Alt+Shift+1 is not a bank key.
