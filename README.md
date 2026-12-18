@@ -8,8 +8,8 @@ Every part of DropDeck works from the keyboard with NVDA and JAWS. The interface
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.2.37-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.37-Setup.exe`.
-- **Portable version:** `DropDeck-1.2.37-portable.zip`. Unzip anywhere, for example a USB stick.
+- **Installer version:** `DropDeck-1.2.38-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.38-Setup.exe`.
+- **Portable version:** `DropDeck-1.2.38-portable.zip`. Unzip anywhere, for example a USB stick.
 - `SHA256SUMS.txt` (checksums for the downloads).
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
@@ -18,7 +18,7 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 
 - 36 sound effect keys (A to Z, 1 to 0) and 10 music keys (Shift+1 to Shift+0), each with its own file and volume.
 - Different effects play on top of each other. The same effect restarts instead of stacking.
-- DJ mode (F12): Deck A and Deck B with BPM detection and sync, tempo, key lock, pitch bend, keyboard scratch, auto-scratch patterns, effects, loops, hot cues, beat jump and a crossfader. Each deck has its own volume and stop (Ctrl+[ and Ctrl+]). Every track is level-matched as it loads, from the first twenty seconds of it, so a quiet song and a loud one sit at the same level. AI stems (Spleeter, downloaded only when you ask) are ready about a second after a track loads and fill in while it plays. Fade in/out per deck (Alt+V), automix with beatmatched crossfades (Ctrl+Shift+A), mix recording to WAV (Ctrl+Shift+R) and the active deck's time on Alt+T.
+- DJ mode (F12): Deck A and Deck B with BPM detection and sync, tempo, key lock, pitch bend, keyboard scratch, auto-scratch patterns, effects, loops, hot cues, beat jump and a crossfader. Each deck has its own volume and stop (Ctrl+[ and Ctrl+]). Every track is level-matched as it loads, from the first twenty seconds of it, so a quiet song and a loud one sit at the same level. AI stems (Spleeter, downloaded only when you ask) are ready about a second after a track loads and fill in while it plays. Fade in/out per deck (Alt+V), automix with beatmatched crossfades (Ctrl+Shift+A), mix recording to WAV or MP3 (Ctrl+Shift+R), with the folder it is saved in chosen in Settings and the active deck's time on Alt+T.
 - Optional AI stems (the model is downloaded only when you ask) and a live stem filter.
 - YouTube player: audio only, searches YouTube Music, with play and pause, previous and next, repeat, autoplay, Up next, history and crossfade.
 - Music Player (F9) for songs on your computer, also offline.
@@ -34,11 +34,11 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.2.37-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.2.38-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 
 **Portable version**
-1. Unzip `DropDeck-1.2.37-portable.zip` anywhere.
+1. Unzip `DropDeck-1.2.38-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
