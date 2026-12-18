@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.36
+### Fixed
+- A settings save that failed said nothing. Every change is written at once and again every five seconds while a player runs, so a locked file or a full disk lost every setting in silence and the app "forgot" them by the next start. It goes to the log and is said once per episode, naming the folder and two things to try, and the periodic save stops retrying until one works.
+- A damaged settings file was replaced by the defaults while the start-up sentence promised the old file was kept. The copy is made and verified by length, and the sentence is built from what actually happened: kept, or "the defaults will replace it".
+- A bank import could pass the limit, and the next start then dropped the extra banks and their key mappings without a word. The limit is checked on every path that adds a bank, and the sentence names it.
+- Two bank names that differ only in the characters Windows forbids in a folder, such as Set/1 and Set:1, shared one folder and one set of sound files. A name whose folder is already another bank's is refused, and the sentence says which bank has it.
+- Speech could fail with nothing said: the screen reader notification sat in an empty catch, so a reader that threw took the sentence with it. It is logged, and the computer voice is the fallback even when it was not the chosen route.
+- An exception in the window went only to the log, which he cannot read. The first one in a session is spoken, and only the first, so a fault that repeats cannot become a stream of speech.
+- A sound folder watcher that died, or could not start, was silent: a file dropped into the folder never appeared on its key. It says so once, and says that Ctrl+L reads the folders again.
+- The start-up sentence about a missing output device took the name from the settings and the playing device from the engine, so it could name a device he never chose, or nothing at all. It is built from what is known.
+- Closing could crash: the shutdown ran every step unguarded, so one Dispose that threw ended the app in a crash dialog. Each step is its own try, and the failure is logged.
+- A recording that stopped because the file could not be written was reported as "the disk could not keep up", a guess from the drop count that could win the race against the real reason. The writer's own failure is the reason now, and it is spoken as a sentence rather than pasted in as a raw message.
+- The player's stall pair could repeat for ever, at Essential where quiet cannot silence it, when a stream trickled a sliver every twenty seconds. The state is reset when a song starts and nowhere else, so the pair is said once per song.
+### Not verified
+- Built and tested on Linux only (1079 automatic checks, 22 of them new: a save that cannot be written and one that clears the flag, a damaged file whose copy works and one whose copy fails, the bank limit, the shared-folder name, the player's stall state driven over 85 trickles and still saying the pair once, a recorder whose writer really cannot create its file and reports its own reason rather than the drop-count guess, and the wiring of the UI-error sentence, the watcher sentence and the guarded closing). None of these sentences has been heard, no settings file has been made unwritable on Windows, no watcher has been made to die here, and the crash on shutdown cannot be reproduced on Linux at all.
+
 ## 1.2.35
 ### Fixed
 - A YouTube load could end without a word. Four ways, all of them silent: a lookup that never answered, a download that kept trickling bytes but never enough to decode, a player stream that never began, and a failure after the deck had already said "ready".
