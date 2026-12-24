@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2.51
+### Added
+- The Library browses folders. A folder list sits above the songs, with "All songs" first and then one row per folder with its song count, all built from the one list the Music Player's scan fills, so a folder is there because it has songs in it and nothing is read from the disk a second time. Moving through the list says the folder and its count; Enter (or Right) goes into the folder, scopes the songs to it and moves the focus to them; Backspace goes back up to all songs. An empty folder says "No songs in House." rather than leaving silence.
+- The page says what it holds when it opens: "Library: 240 songs in 12 folders." That is how the folder list is discovered rather than having to be known in advance, and it is said once per opening, not on every change.
+### Fixed
+- build-release.sh hid a compile error in the app project: dotnet publish was piped into tail, so a failure surfaced later as "cannot stat dist/publish/DropDeck.exe" with no mention of the real cause. The publish output now goes to dist/publish.log, a failure prints the errors and stops the script, and the shebang is bash so pipefail is a real option (dash does not have it) and no other piped command can swallow a failure either.
+- The DjDeck class summary had been displaced from the class by the 1.2.49 types; it is back above the class it describes.
+- The 1.2.48 changelog said "four new" checks where the total moved by three, because the old help-count check was folded into the two F1 checks. It says three.
+### Fixed after review
+- Entering a folder clears the filter. With a word left in the box, entering a folder whose songs the word did not match said "No songs in House." about a folder with twelve songs in it, and the next Enter said to choose a song first: the page was blaming him for a count he never asked for. Entering a folder now shows the folder.
+- The folder sentence was said twice on every Enter, because rebuilding the list set its selection while the folder list had focus. The rebuild is quiet now and the row is still said when he moves it himself.
+- A folder removed in the Music Player while the Library was open left the page scoped to a folder that was not there, showing nothing while every song was still in the list. The page falls back to every song.
+- The list kept its selection through a cast that could never succeed: the rows are row objects, not songs, so every filter change, folder change and rescan silently jumped to the first row. It keeps the row's song now.
+- The opening sentence says "Backspace goes to the folders", and with no songs it says where to add a folder. Before, it said folders existed and left him to find them, and said only that there were no songs.
+- The opening sentence is once per opening rather than once per session.
+### Not verified
+- Built and tested on Linux only (1404 automatic checks, twenty-two of them new: the folder rows and their counts, a song with no folder making no row, the folder lookup by name whatever the case, the row text, the opening sentence, the folder sentence including an empty folder and one song, the invariant that the song list is scoped through the same rules, that Backspace exists in both lists, and a walk from one folder's songs to another folder's songs using only the keyboard and the sentences the page says; and, after review, that entering a folder clears the filter, that a rebuild of the folder list stays silent, that a folder that has gone falls back to every song, and that the selection is kept through the row's own song). Four of those were proved by planting the defect and watching the named check fail. None of this has run on Windows: the folder list has not been read with NVDA, and the walk has not been performed by a person.
+- Not in this cut: crates, playlists, saved collections, artwork, a waveform overview, and any analysis across tracks.
+
 ## 1.2.50
 ### Added
 - A Library page on Ctrl+Shift+L, beside Ctrl+L, which reads the folders again. Every song in the Music Player's folders, in one list with a Filter box: typing narrows the list by song name and by folder, the count beside it says how many of the whole list are left, and what the filter left is said once when it changes, the same way the Music Player says it. A row reads as the song's name and then the folder it is in, so it is something he can act on rather than a file name.
@@ -31,7 +50,7 @@
 - The log now carries the evidence for this kind of report. The sound thread's lateness is written down whenever a wake is more than 100 ms late, at most once a minute, with how much of that was spent waiting for the device: a long wait means the device did not ask for data, a short wait with a long gap means the thread was not scheduled. The same counters are written once when the output closes, so a log always carries them.
 - The quantize setting said something it did not do. Its label, its help line and its spoken status all said a loop start is moved onto the beat, but a new loop already starts on the beat under the playhead, so the switch has nothing to move there. They now say hot cues, which is what it does.
 ### Not verified
-- Built and tested on Linux only (1297 automatic checks, four new: that the power throttling opt-out is asked for before the window is created, that a load cancels a pending double in StartLoad itself, and the two directions of the F1 list against the key map: every key the list names dispatches to an action, and every key the app answers is in the list). None of this has run on Windows: the opt-out has not been seen to change what Windows does with the process, no dropout has been heard to stop, and the new log line has not been read from a real session. The counters that named the cause came from 1.2.47, not from this build.
+- Built and tested on Linux only (1297 automatic checks, three new: that the power throttling opt-out is asked for before the window is created, that a load cancels a pending double in StartLoad itself, and the two directions of the F1 list against the key map: every key the list names dispatches to an action, and every key the app answers is in the list). None of this has run on Windows: the opt-out has not been seen to change what Windows does with the process, no dropout has been heard to stop, and the new log line has not been read from a real session. The counters that named the cause came from 1.2.47, not from this build.
 
 ## 1.2.47
 ### Added
