@@ -2,7 +2,7 @@
 
 Accessible soundboard and DJ app for Windows: keyboard-first, spoken feedback, per-deck volume, effects, stems, YouTube loading, and a microphone you can talk over the mix with.
 
-Every part of DropDeck works from the keyboard with NVDA and JAWS. The interface is in English.
+Every part of DropDeck works from the keyboard with a screen reader, including NVDA. The interface is in English.
 
 ## Download
 
@@ -10,15 +10,15 @@ Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/rele
 
 - **Installer version:** `DropDeck-1.2.56-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.56-Setup.exe`.
 - **Portable version:** `DropDeck-1.2.56-portable.zip`. Unzip anywhere, for example a USB stick.
-- Each download has a `.sha256` file beside it with its checksum.
+- The Setup exe and the portable zip each have a `.sha256` file beside them with their checksum.
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 
 ## Features
 
 - 36 sound effect keys (A to Z, 1 to 0) and 10 music keys (Shift+1 to Shift+0), each with its own file and volume.
-- Different effects play on top of each other. The same effect restarts instead of stacking.
-- DJ mode (F12): Deck A and Deck B with BPM detection and sync, tempo, key lock, pitch bend, keyboard scratch, auto-scratch patterns, effects, loops, hot cues, beat jump and a crossfader. Each deck has its own volume and stop (Ctrl+[ and Ctrl+]). Every track is level-matched as it loads, from the first twenty seconds of it, so a quiet song and a loud one sit at the same level. AI stems (Spleeter, downloaded only when you ask) are ready about a second after a track loads and fill in while it plays. Fade in/out per deck (Alt+V), automix with beatmatched crossfades (Ctrl+Shift+A), mix recording to WAV or MP3 (Ctrl+Shift+R), with the folder it is saved in chosen in Settings and the active deck's time on Alt+T.
+- Effects play on top of each other by default, and the same effect restarts instead of stacking on itself; Settings can make them play one at a time.
+- DJ mode (F12): Deck A and Deck B with BPM detection and sync, tempo, key lock, pitch bend, keyboard scratch, auto-scratch patterns, effects, loops, hot cues, beat jump and a crossfader. Each deck has its own volume (Ctrl+Up and Ctrl+Down) and stop (Ctrl+[ and Ctrl+]). Every track is level-matched as it loads, from the first twenty seconds of it, so a quiet song and a loud one sit at the same level. AI stems (Spleeter, downloaded only when you ask) are ready about a second after a track loads and fill in while it plays. Fade in/out per deck (Alt+V), automix with beatmatched crossfades (Ctrl+Shift+A), mix recording to WAV or MP3 (Ctrl+Shift+R), with the folder it is saved in chosen in Settings and the active deck's time on Alt+T.
 - Optional AI stems (the model is downloaded only when you ask) and a live stem filter.
 - YouTube player: audio only, searches YouTube Music, with play and pause, previous and next, repeat, autoplay, Up next, history and crossfade.
 - Music Player (F9) for songs on your computer, also offline.
@@ -48,11 +48,11 @@ The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno i
 
 First steps: press F4 for Settings and choose the output device, then press A to hear the air horn. Ctrl+T plays a sound check if you hear nothing.
 
-Settings are kept in `%APPDATA%\DropDeck`. Your own sounds go in `Documents\DropDeck\Sound Effects` and `Documents\DropDeck\Background Music`.
+Settings are kept in `%APPDATA%\DropDeck`. Your crates and the BPM, key and length measured for the smart crates are kept in `%LOCALAPPDATA%\DropDeck`. Your own sounds go in `Documents\DropDeck\Sound Effects` and `Documents\DropDeck\Background Music`.
 
 ## Rename guide: your own sounds
 
-Put your own files in the two folders (Ctrl+O opens Sound Effects, Ctrl+Shift+O opens Background Music). Name each file with its key first, then a dash, then any name. Upper or lower case does not matter. Allowed types: mp3, wav, ogg, flac, m4a, webm, opus.
+Put your own files in the two folders (Ctrl+O opens Sound Effects, Ctrl+Shift+O opens Background Music). Name each file with its key first, then a dash, then any name. Upper or lower case does not matter. Allowed types: mp3, wav, ogg, flac, m4a, aac, wma, webm, opus.
 
 Sound Effects folder (keys A to Z and 1 to 0):
 
@@ -128,13 +128,13 @@ In the Background Music folder, `Shift+1 - My Song.mp3` and `BGM 1 - My Song.mp3
 
 ## Updates
 
-DropDeck checks the GitHub releases of this repository for updates (Settings, Updates page).
+DropDeck checks the GitHub releases of this repository for updates (Settings, Updates page). It checks when it opens, if the last check was over an hour ago, and about once a day while it stays open. Check for updates now asks straight away.
 
 ## License
 
 DropDeck is free to download and use, but it is not open source. It is licensed under the DropDeck License ([LICENSE](LICENSE)), Copyright (c) 2026 JC Fries Studio: you may use it for anything, including paid events and your own DJ work, but you may not sell it, redistribute it, change it or reverse engineer it. Setup shows the license before installing.
 
-Third-party parts keep their own licences: NAudio, NLayer, NVorbis, ONNX Runtime, the demucs-onnx FFT and resampler code (MIT) and the Spleeter model (MIT, see LICENSES.txt), Concentus and Opus (BSD 3-Clause). yt-dlp (The Unlicense) and Deno (MIT) are downloaded, not included. The starter sounds are from Freesound, each published under Creative Commons 0 (CC0 1.0); see `starter/CREDITS.txt`. The full texts are in `LICENSES.txt`, installed next to DropDeck.exe.
+Third-party parts keep their own licences: NAudio, NLayer, NVorbis, ONNX Runtime, the demucs-onnx FFT and resampler code (MIT) and the Spleeter model (MIT, see LICENSES.txt), Concentus and Opus (BSD 3-Clause). yt-dlp (The Unlicense) and Deno (MIT) are downloaded, not included. The starter sounds are from Freesound, each published under Creative Commons 0 (CC0 1.0); the credits are in Sound credits.txt, installed next to DropDeck.exe. The full texts are in `LICENSES.txt`, installed next to DropDeck.exe.
 
 The AI stem model is Spleeter 4stems (Deezer Research). The Spleeter paper states that the source code and the pre-trained models are MIT, and LICENSES.txt carries that statement. The file is not included: it downloads once, 75 MB, from DropDeck's own release, is checked against its pinned SHA-256, and is an unofficial conversion by JC Fries Studio from Deezer's official v1.4.0 release, not endorsed by Deezer.
 

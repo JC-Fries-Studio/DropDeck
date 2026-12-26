@@ -50,9 +50,10 @@ If `git remote add` says the remote already exists, type `git remote set-url ori
 3. Release title: DropDeck 1.1.6
 4. Description: the release notes. DropDeck shows them in its update message, so plain short lines read best. For example:
    Classic Windows output is the default again and WASAPI is an experimental option. New WASAPI sync and format choices, a WASAPI matrix test and a more detailed Copy audio info in Settings.
-5. Attach the files. Press "Attach binaries by dropping them here or selecting them" and choose these four files. Do not rename them:
+5. Attach the files. Press "Attach binaries by dropping them here or selecting them" and choose these five files. Do not rename them:
    - DropDeck-1.1.6-Setup.exe (from inside DropDeck-1.1.6-Setup.zip; unzip it first)
    - DropDeck-1.1.6-Setup.exe.sha256
+   - DropDeck-1.1.6-Setup.zip (the installer with the read me, the licences and the key list beside it)
    - DropDeck-1.1.6-portable.zip
    - DropDeck-1.1.6-portable.zip.sha256
 6. Leave "Set as a pre-release" unchecked. Keep "Set as the latest release" checked.
@@ -62,7 +63,7 @@ The Setup exe and its .sha256 file are the two files the auto-update needs for a
 
 ## Every future update
 
-1. Change the version in two files: `<Version>`, `<AssemblyVersion>` and `<FileVersion>` in src/DropDeck.csproj, and `V=` in build-release.sh (the script passes it to the installer).
+1. Change the version in src/DropDeck.csproj: `<Version>`, `<AssemblyVersion>` and `<FileVersion>`. build-release.sh reads the version from there and passes it to the installer, so nothing else needs changing.
 2. Run `./build-release.sh`. It writes the files to the out folder.
 3. Commit and tag, then push. For version 1.3.0:
 
@@ -77,6 +78,7 @@ git push origin v1.3.0
 4. Create a new release with the tag v1.3.0, and upload with the same naming:
    - DropDeck-1.3.0-Setup.exe
    - DropDeck-1.3.0-Setup.exe.sha256
+   - DropDeck-1.3.0-Setup.zip
    - DropDeck-1.3.0-portable.zip
    - DropDeck-1.3.0-portable.zip.sha256
 
@@ -87,6 +89,6 @@ Rules DropDeck's updater relies on:
 - The checksum file is named exactly like the installer plus .sha256, and holds its SHA-256 (the build script makes it). If you make it by hand on Windows: `certutil -hashfile DropDeck-1.3.0-Setup.exe SHA256` and save the hash line in the .sha256 file. A file named SHA256SUMS.txt listing the Setup also works.
 - The portable zip is DropDeck-<version>-portable.zip and its checksum file the same plus .sha256. Since 1.1.5 a portable DropDeck updates itself from these two files; without them it cannot update.
 - Drafts and pre-releases are ignored. Only the release marked Latest counts.
-- Since 1.2.7 DropDeck is not open source. Never upload a source zip, the code, the developer notes or the build script. The repository holds only the read me, the license, the changelog and this file, and a release carries only the four files above.
+- Since 1.2.7 DropDeck is not open source. Never upload a source zip, the code, the developer notes or the build script. The repository holds only the read me, the license, the changelog and this file, and a release carries only the five files above.
 
-Within about a day, every DropDeck with automatic checks on will offer the update. Settings (F4), Updates page, Check for updates now (Alt+U) finds it right away.
+A DropDeck with automatic checks on offers the update the next time it opens, if its last check was over an hour ago; a copy left open all day checks about once a day. Settings (F4), Updates page, Check for updates now (Alt+U) finds it right away.
