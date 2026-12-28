@@ -8,8 +8,8 @@ Every part of DropDeck works from the keyboard with a screen reader, including N
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.2.57-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.57-Setup.exe`.
-- **Portable version:** `DropDeck-1.2.57-portable.zip`. Unzip anywhere, for example a USB stick.
+- **Installer version:** `DropDeck-1.2.58-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.58-Setup.exe`.
+- **Portable version:** `DropDeck-1.2.58-portable.zip`. Unzip anywhere, for example a USB stick.
 - The Setup exe and the portable zip each have a `.sha256` file beside them with their checksum.
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
@@ -29,6 +29,7 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 - Help (F1): how to use DropDeck in eighteen short topics, every keyboard shortcut grouped by category, About and credits, and the full terms and licenses readable in the window. A search box filters the topics as you type, and Send feedback and Contact developer are one Tab away.
 - Choice of output device, for example a mixer or USB sound card.
 - Banks: whole sets of pad sounds, switched in Settings or with Ctrl+Alt+1 to Ctrl+Alt+0, with export and import of a bank as one zip (own sound files, or settings only), and a delete that permanently removes the bank's files after a confirmation.
+- Mix monitor: a second device that hears the whole mix, the sound pad's effects included, for streaming. Its level is Alt+Shift+Page Up and Alt+Shift+Page Down, from any DropDeck page.
 - Pre-listen (experimental): a second output device, usually headphones. In the DJ window, Alt+[ or Alt+] puts that deck on the headphones, heard before the crossfader, so a track can be checked privately before it goes live.
 - Optional fade-out for the music keys (0.5 to 8 seconds).
 - Spoken feedback for every action, through the screen reader or the computer voice (SAPI) with its own voice, speed and volume, and a Quiet/Normal/Full choice. Ctrl+Shift+I says the last sentence again. F1 opens Help, which lists every key; the same list ships as Shortcut keys.txt.
@@ -37,11 +38,11 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.2.57-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.2.58-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 
 **Portable version**
-1. Unzip `DropDeck-1.2.57-portable.zip` anywhere.
+1. Unzip `DropDeck-1.2.58-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
