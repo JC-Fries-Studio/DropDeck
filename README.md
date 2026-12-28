@@ -8,8 +8,8 @@ Every part of DropDeck works from the keyboard with a screen reader, including N
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.2.56-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.56-Setup.exe`.
-- **Portable version:** `DropDeck-1.2.56-portable.zip`. Unzip anywhere, for example a USB stick.
+- **Installer version:** `DropDeck-1.2.57-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.57-Setup.exe`.
+- **Portable version:** `DropDeck-1.2.57-portable.zip`. Unzip anywhere, for example a USB stick.
 - The Setup exe and the portable zip each have a `.sha256` file beside them with their checksum.
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
@@ -23,7 +23,7 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 - YouTube player: audio only, searches YouTube Music, with play and pause, previous and next, repeat, autoplay, Up next, history and crossfade.
 - Music Player (F9) for songs on your computer, also offline.
 - Library (Ctrl+Shift+L from the DJ window): every song in one list with a filter, a folder list, loading straight onto Deck A or Deck B, and the folders added or removed from the page itself.
-- Smart crates: a crate that fills itself from a rule (BPM, key, folder, part of the name, length, any of them or all of them), made with Ctrl+Shift+S, marked "smart" in the crate list with the rule in words and a live count. DropDeck measures your songs in the background for it: thirty seconds of each for the BPM and the key, and the length from the file itself.
+- Smart crates: a crate that fills itself from a rule (BPM, key, folder, part of the name, length, any of them or all of them), made with Ctrl+Shift+S, marked "smart" in the crate list with the rule in words and a live count. DropDeck measures your songs in the background for it: thirty seconds of each for the BPM and the key, and the length from the file itself. It rests twice as long as a song took, so for a song that measures in a second or two it uses about a third of one processor, and Settings, YouTube and players, can turn it off; the songs already measured keep their numbers.
 - Crates: a set of songs you make, kept by name, which cuts across folders. A folder is where a song is, a crate is where you put it. Put a song in a crate with Ctrl+Shift+D, make one from a song with Ctrl+Shift+C, order one with Ctrl+Up and Ctrl+Down, and delete one with two presses. Nothing in a crate touches the files.
 - Equalizer (F11) for background music, YouTube and the Music Player.
 - Help (F1): how to use DropDeck in eighteen short topics, every keyboard shortcut grouped by category, About and credits, and the full terms and licenses readable in the window. A search box filters the topics as you type, and Send feedback and Contact developer are one Tab away.
@@ -37,18 +37,18 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.2.56-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.2.57-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 
 **Portable version**
-1. Unzip `DropDeck-1.2.56-portable.zip` anywhere.
+1. Unzip `DropDeck-1.2.57-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
 
 First steps: press F4 for Settings and choose the output device, then press A to hear the air horn. Ctrl+T plays a sound check if you hear nothing.
 
-Settings are kept in `%APPDATA%\DropDeck`. Your crates and the BPM, key and length measured for the smart crates are kept in `%LOCALAPPDATA%\DropDeck`. Your own sounds go in `Documents\DropDeck\Sound Effects` and `Documents\DropDeck\Background Music`.
+Settings are kept in `%APPDATA%\DropDeck`. Your crates and the BPM, key and length measured for the smart crates are kept in `%LOCALAPPDATA%\DropDeck`. Your own sounds go in `Documents\DropDeck\Sound Effects` and `Documents\DropDeck\Background Music`. If DropDeck stops with an error it can catch, it writes `DropDeck crash.txt` in the settings folder: the error and the last forty lines of the log, one file to send. It holds the names of your songs and the folders on this computer, so read it before you send it.
 
 ## Rename guide: your own sounds
 
