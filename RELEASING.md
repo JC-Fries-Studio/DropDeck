@@ -1,5 +1,8 @@
 # Publishing DropDeck on GitHub
 
+This is the runbook for DropDeck 1.2.61. The build refuses to run when this line names a different version, so it cannot be left
+behind at an old release.
+
 Short steps, written for a screen reader. DropDeck checks this address for updates:
 https://api.github.com/repos/JC-Fries-Studio/DropDeck/releases/latest
 
@@ -43,21 +46,34 @@ When Git asks you to sign in, a browser window opens; sign in as carlo1996 and c
 
 If `git remote add` says the remote already exists, type `git remote set-url origin https://github.com/JC-Fries-Studio/DropDeck.git` instead.
 
-## 4. Create the release v1.1.6
+## 4. Create the release
 
 1. Go to https://github.com/JC-Fries-Studio/DropDeck/releases/new
-2. "Choose a tag": type v1.1.6 and pick the existing tag v1.1.6 (it was pushed in step 3).
-3. Release title: DropDeck 1.1.6
+2. "Choose a tag": pick the tag that was just pushed, v<version>.
+3. Release title: DropDeck <version>
 4. Description: the release notes. DropDeck shows them in its update message, so plain short lines read best. For example:
    Classic Windows output is the default again and WASAPI is an experimental option. New WASAPI sync and format choices, a WASAPI matrix test and a more detailed Copy audio info in Settings.
 5. Attach the files. Press "Attach binaries by dropping them here or selecting them" and choose these five files. Do not rename them:
-   - DropDeck-1.1.6-Setup.exe (from inside DropDeck-1.1.6-Setup.zip; unzip it first)
-   - DropDeck-1.1.6-Setup.exe.sha256
-   - DropDeck-1.1.6-Setup.zip (the installer with the read me, the licences and the key list beside it)
-   - DropDeck-1.1.6-portable.zip
-   - DropDeck-1.1.6-portable.zip.sha256
+   - DropDeck-<version>-Setup.exe (from inside DropDeck-<version>-Setup.zip; unzip it first)
+   - DropDeck-<version>-Setup.exe.sha256
+   - DropDeck-<version>-Setup.zip (the installer with the read me, the licences and the key list beside it)
+   - DropDeck-<version>-portable.zip
+   - DropDeck-<version>-portable.zip.sha256
 6. Leave "Set as a pre-release" unchecked. Keep "Set as the latest release" checked.
 7. Wait until every file has finished uploading, then press Publish release.
+
+The source zip is never one of them. It goes to the owner and the reviewer as its own file, because the repository holds the read me,
+the changelog, the licence and this page, not the app's source.
+
+## 5. What the build has to say about itself
+
+`build-release.sh` refuses to build when any document names a different version from the one in `src/DropDeck.csproj`. That check
+covers `publish/README.txt`, `publish/LICENSES.txt`, `README.md` and this file, so a runbook that is left behind at an old version
+stops the build rather than shipping beside it.
+
+The build is not reproducible across directories: .NET embeds the source path in the debug directory, so the same source built in two
+places produces two different binaries. Release artifacts are therefore always built at one fixed path, and the hashes reported for a
+release are the hashes of the files that path produced.
 
 The Setup exe and its .sha256 file are the two files the auto-update needs for an installed DropDeck. The portable zip and its .sha256 are the two files a portable DropDeck needs (since 1.1.6 it updates in place). Without its .sha256 file, DropDeck refuses to install the update.
 

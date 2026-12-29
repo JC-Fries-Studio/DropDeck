@@ -8,8 +8,8 @@ Every part of DropDeck works from the keyboard with a screen reader, including N
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.2.60-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.60-Setup.exe`.
-- **Portable version:** `DropDeck-1.2.60-portable.zip`. Unzip anywhere, for example a USB stick.
+- **Installer version:** `DropDeck-1.2.61-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.61-Setup.exe`.
+- **Portable version:** `DropDeck-1.2.61-portable.zip`. Unzip anywhere, for example a USB stick.
 - The Setup exe and the portable zip each have a `.sha256` file beside them with their checksum.
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
@@ -29,7 +29,7 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 - Help (F1): how to use DropDeck in eighteen short topics, every keyboard shortcut grouped by category, About and credits, and the full terms and licenses readable in the window. A search box filters the topics as you type, and Send feedback and Contact developer are one Tab away.
 - Choice of output device, for example a mixer or USB sound card.
 - Banks: whole sets of pad sounds, switched in Settings or with Ctrl+Alt+1 to Ctrl+Alt+0, with export and import of a bank as one zip (own sound files, or settings only), and a delete that permanently removes the bank's files after a confirmation.
-- Automix and the queue: the next song comes from the other deck or from a queue you fill with Ctrl+Q on the Library or YouTube page, and automix mixes to it on a beat, with the tempos matched and an equal-power fade. Ctrl+Q on the DJ page shows the queue as a list, Delete removes a song from it, and Ctrl+Shift+Q mixes now.
+- Automix and the queue: the next song comes from the other deck or from a queue you fill with Ctrl+Q on the Library page, the YouTube page or the DJ page's YouTube results, and automix mixes to it on a beat, with the tempos matched and an equal-power fade. Ctrl+Alt+Q on the DJ page shows the queue as a list, Delete removes a song from it, and Ctrl+Shift+Q mixes now.
 - A MIDI controller: knobs, faders and pads drive the decks and the mixer, learned one control at a time without a mapping grid. Ctrl+Alt+Shift+L on the DJ page, move the control, Enter on what it should do; Ctrl+Alt+Shift+M reads the mapping back; Ctrl+Alt+Shift+K removes one. The controller is chosen in Settings (F4), DJ page.
 - Mix monitor: a second device that hears the whole mix, the sound pad's effects included, for streaming. Its level is Alt+Shift+Page Up and Alt+Shift+Page Down, from any DropDeck page.
 - Pre-listen (experimental): a second output device, usually headphones. In the DJ window, Alt+[ or Alt+] puts that deck on the headphones, heard before the crossfader, so a track can be checked privately before it goes live.
@@ -40,11 +40,11 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.2.60-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.2.61-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 
 **Portable version**
-1. Unzip `DropDeck-1.2.60-portable.zip` anywhere.
+1. Unzip `DropDeck-1.2.61-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
