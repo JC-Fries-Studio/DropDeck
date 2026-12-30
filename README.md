@@ -8,8 +8,8 @@ Every part of DropDeck works from the keyboard with a screen reader, including N
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.2.61-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.61-Setup.exe`.
-- **Portable version:** `DropDeck-1.2.61-portable.zip`. Unzip anywhere, for example a USB stick.
+- **Installer version:** `DropDeck-1.2.62-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.62-Setup.exe`.
+- **Portable version:** `DropDeck-1.2.62-portable.zip`. Unzip anywhere, for example a USB stick.
 - The Setup exe and the portable zip each have a `.sha256` file beside them with their checksum.
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
@@ -24,7 +24,11 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 - Music Player (F9) for songs on your computer, also offline.
 - Library (Ctrl+Shift+L from the DJ window): every song in one list with a filter, a folder list, loading straight onto Deck A or Deck B, and the folders added or removed from the page itself.
 - Smart crates: a crate that fills itself from a rule (BPM, key, folder, part of the name, length, any of them or all of them), made with Ctrl+Shift+S, marked "smart" in the crate list with the rule in words and a live count. DropDeck measures your songs in the background for it: thirty seconds of each for the BPM and the key, and the length from the file itself. It rests twice as long as a song took, so for a song that measures in a second or two it uses about a third of one processor, and Settings, YouTube and players, can turn it off; the songs already measured keep their numbers.
-- Crates: a set of songs you make, kept by name, which cuts across folders. A folder is where a song is, a crate is where you put it. Put a song in a crate with Ctrl+Shift+D, make one from a song with Ctrl+Shift+C, order one with Ctrl+Up and Ctrl+Down, and delete one with two presses. Nothing in a crate touches the files.
+- Crates: a set of songs you make, kept by name, which cuts across folders. A folder is where a song is, a crate is where you put it. Put a song in a crate with Ctrl+Shift+D, make one from a song with Ctrl+Shift+C, order one with Ctrl+Up and Ctrl+Down, and delete one with two presses. Nothing in a crate touches the files. Every one of those is also a button under the crate list, the delete included, and every crate message is written on the page's status line as well as spoken, so the two-press delete asks its question where it can be read.
+- Everything on the DJ page can be done with the mouse: a deck is chosen by clicking its panel (Tab does not change it), the loop row has 1/2 and x2 beside the four pads and writes the loop's own length, the filter is a pad with its value drawn, mute and solo are separate buttons on every stem, and a Deck tools row carries the eighteen features that used to be keyboard only: brake, spinback, effects off, stems reset, beat jump, pitch bend, key shift, mix now, pre-listen for each deck, pre-listen reset and instant double.
+- The controller's learn flow has a panel: the step, the control it heard, the list of what a control can do, and buttons for the arrows, Enter and Escape. A button and its key take the same path.
+- Settings (F4), DJ page, has a control for the seven DJ settings that had only a key: tempo fader range, crossfader curve, scratch speed, tap tempo, BPM double and halve, grid nudge, and remembering cues per track. Settings that do nothing in the mode you are in are greyed out with a line saying why.
+- The DJ page follows Windows' own text size, and the Dark theme's greys meet the contrast a small label and a control's edge need.
 - Equalizer (F11) for background music, YouTube and the Music Player.
 - Help (F1): how to use DropDeck in eighteen short topics, every keyboard shortcut grouped by category, About and credits, and the full terms and licenses readable in the window. A search box filters the topics as you type, and Send feedback and Contact developer are one Tab away.
 - Choice of output device, for example a mixer or USB sound card.
@@ -40,11 +44,11 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.2.61-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.2.62-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 
 **Portable version**
-1. Unzip `DropDeck-1.2.61-portable.zip` anywhere.
+1. Unzip `DropDeck-1.2.62-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
