@@ -8,8 +8,8 @@ Every part of DropDeck works from the keyboard with a screen reader, including N
 
 Get it from the [Releases page](https://github.com/JC-Fries-Studio/DropDeck/releases/latest). Each version is a separate download:
 
-- **Installer version:** `DropDeck-1.2.66-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.66-Setup.exe`.
-- **Portable version:** `DropDeck-1.2.66-portable.zip`. Unzip anywhere, for example a USB stick.
+- **Installer version:** `DropDeck-1.2.68-Setup.zip` (installer and docs), or the bare `DropDeck-1.2.68-Setup.exe`.
+- **Portable version:** `DropDeck-1.2.68-portable.zip`. Unzip anywhere, for example a USB stick.
 - The Setup exe and the portable zip each have a `.sha256` file beside them with their checksum.
 
 Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
@@ -44,11 +44,11 @@ Since 1.1.5 DropDeck brings its own .NET: no .NET install is needed any more.
 ## Install
 
 **Installer version**
-1. Run `DropDeck-1.2.66-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
+1. Run `DropDeck-1.2.68-Setup.exe`. If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because DropDeck is not code-signed.
 2. DropDeck is added to the Start menu. Installing over an older version keeps your settings.
 
 **Portable version**
-1. Unzip `DropDeck-1.2.66-portable.zip` anywhere.
+1. Unzip `DropDeck-1.2.68-portable.zip` anywhere.
 2. Keep the `Starter` folder next to `DropDeck.exe`, then run `DropDeck.exe`.
 
 The first time you open the YouTube player, DropDeck downloads yt-dlp and Deno into your own folder. This takes a minute, once.
